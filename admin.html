@@ -111,7 +111,7 @@
       display: inline-block;
       background: var(--ink);
       color: #fff;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -245,7 +245,7 @@
           <div class="upload-box">
             <img id="imgPreview" class="upload-preview" alt="معاينة الصورة">
             <div class="upload-info">
-              <label for="pImgFile" class="upload-btn">اختر صورة من الجهاز</label>
+              <label for="pImgFile" class="upload-btn">📁 رفع صورة من الجهاز</label>
               <input type="file" id="pImgFile" accept="image/*" style="display:none;" onchange="handleImageFile(event)">
               <span id="uploadStatus" class="upload-status">لم يتم اختيار صورة بعد</span>
             </div>
@@ -332,7 +332,7 @@
           const preview = document.getElementById('imgPreview');
           preview.src = dataUrl;
           preview.style.display = 'block';
-          status.textContent = 'تم اختيار الصورة وجاهزة للحفظ: ' + file.name;
+          status.textContent = 'تم رفع الصورة وجاهزة للحفظ: ' + file.name;
         };
         img.onerror = function() {
           status.textContent = 'تعذّر قراءة الصورة، جرّب صورة أخرى.';
@@ -352,118 +352,12 @@
     }
 
     async function load() {
-      if (!sb) return;
+      if (!sb) {
+        showMsg('تأكد من إعداد ملف config.js بشكل صحيح.', true);
+        return;
+      }
       const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
       if (error) { showMsg('خطأ في تحميل المنتجات: ' + error.message, true); return; }
       items = data || [];
       document.getElementById('sTotal').textContent = items.length;
-      document.getElementById('sBest').textContent = items.filter(x => x.is_bestseller).length;
-      document.getElementById('sMen').textContent = items.filter(x => String(x.category).includes('رجالي') || x.category === 'men').length;
-      document.getElementById('sWomen').textContent = items.filter(x => String(x.category).includes('حريمي') || x.category === 'women').length;
-      renderList();
-    }
-
-    function renderList() {
-      const q = document.getElementById('adminSearch').value.trim().toLowerCase();
-      const filtered = items.filter(p => !q || `${p.name} ${p.notes} ${p.category}`.toLowerCase().includes(q));
-      document.getElementById('list').innerHTML = filtered.map(p => `
-        <div class="item">
-          <img src="${p.image_url || 'hero.jpg'}" onerror="this.src='hero.jpg'">
-          <div class="item-body">
-            <h3>${p.name} ${p.is_bestseller ? '⭐' : ''}</h3>
-            <div class="item-meta">${p.category || 'يونيسكس'} ${p.notes ? '• ' + p.notes : ''}</div>
-            <div class="item-meta">
-              ${p.price_30 ? '30ml: ' + p.price_30 + ' | ' : ''}
-              ${p.price_50 ? '50ml: ' + p.price_50 + ' | ' : ''}
-              ${p.price_100 ? '100ml: ' + p.price_100 : ''}
-            </div>
-            <div class="actions">
-              <button class="btn btn-light" onclick="editItem('${p.id}')">تعديل</button>
-              <button class="btn btn-light" onclick="toggleBest('${p.id}', ${!p.is_bestseller})">${p.is_bestseller ? 'إزالة من الأكثر طلباً' : 'تمييز كالأكثر طلباً'}</button>
-              <button class="btn btn-danger" onclick="delItem('${p.id}')">حذف</button>
-            </div>
-          </div>
-        </div>
-      `).join('') || '<div style="color:#6c665a;">لا توجد عطور.</div>';
-    }
-
-    async function saveProduct() {
-      if (!sb) { showMsg('تأكد من إعداد ملف config.js بشكل صحيح.', true); return; }
-      const id = document.getElementById('editId').value;
-      const payload = {
-        name: document.getElementById('pName').value.trim(),
-        category: document.getElementById('pCat').value,
-        notes: document.getElementById('pNotes').value.trim(),
-        description: document.getElementById('pDesc').value.trim(),
-        image_url: document.getElementById('pImgData').value.trim() || null,
-        price_30: document.getElementById('en30').checked ? (Number(document.getElementById('pr30').value) || null) : null,
-        price_50: document.getElementById('en50').checked ? (Number(document.getElementById('pr50').value) || null) : null,
-        price_100: document.getElementById('en100').checked ? (Number(document.getElementById('pr100').value) || null) : null,
-        is_bestseller: document.getElementById('pBest').checked
-      };
-      if (!payload.name) { showMsg('من فضلك اكتب اسم العطر.', true); return; }
-
-      const res = id
-        ? await sb.from('products').update(payload).eq('id', id)
-        : await sb.from('products').insert([payload]);
-
-      if (res.error) { showMsg('خطأ في الحفظ: ' + res.error.message, true); return; }
-      showMsg(id ? 'تم تحديث العطر بنجاح!' : 'تم إضافة العطر بنجاح!', false);
-      resetForm();
-      load();
-    }
-
-    function editItem(id) {
-      const p = items.find(x => String(x.id) === String(id));
-      if (!p) return;
-      document.getElementById('editId').value = p.id;
-      document.getElementById('formTitle').textContent = 'تعديل عطر: ' + p.name;
-      document.getElementById('pName').value = p.name || '';
-      document.getElementById('pCat').value = p.category || 'رجالي';
-      document.getElementById('pNotes').value = p.notes || '';
-      document.getElementById('pDesc').value = p.description || '';
-
-      if (p.image_url) {
-        document.getElementById('pImgData').value = p.image_url;
-        const preview = document.getElementById('imgPreview');
-        preview.src = p.image_url;
-        preview.style.display = 'block';
-        document.getElementById('uploadStatus').textContent = 'صورة حالية محفوظة (يمكنك اختيار صورة جديدة لاستبدالها)';
-      } else {
-        clearImage();
-      }
-
-      document.getElementById('en30').checked = Boolean(p.price_30);
-      document.getElementById('pr30').value = p.price_30 || '';
-      document.getElementById('en50').checked = Boolean(p.price_50);
-      document.getElementById('pr50').value = p.price_50 || '';
-      document.getElementById('en100').checked = Boolean(p.price_100);
-      document.getElementById('pr100').value = p.price_100 || '';
-      document.getElementById('pBest').checked = Boolean(p.is_bestseller);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function toggleBest(id, val) {
-      await sb.from('products').update({ is_bestseller: val }).eq('id', id);
-      load();
-    }
-
-    async function delItem(id) {
-      if (!confirm('متأكد من حذف هذا العطر؟')) return;
-      await sb.from('products').delete().eq('id', id);
-      load();
-    }
-
-    function resetForm() {
-      document.getElementById('editId').value = '';
-      document.getElementById('formTitle').textContent = 'إضافة عطر جديد';
-      ['pName','pNotes','pDesc','pr30','pr50','pr100'].forEach(i => document.getElementById(i).value = '');
-      clearImage();
-      ['en30','en50','en100'].forEach(i => document.getElementById(i).checked = true);
-      document.getElementById('pBest').checked = false;
-    }
-
-    load();
-  </script>
-</body>
-</html>
+      document.getElementById('sBest').textContent = items.filter(

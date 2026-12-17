@@ -1,6 +1,5 @@
-// إعدادات VÉRAN PARFUMS
-window.VERAN_CONFIG = {
-  supabaseUrl: "https://nkrhkbnmlkislzfhnudk.supabase.co",
-  supabaseAnonKey: "sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft",
-  whatsappNumber: "201010696422"
+window.CONFIG = {
+  SUPABASE_URL: "https://nkrhkbnmlkislzfhnudk.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft",
+  WHATSAPP_NUMBER: "201010696422"
 };

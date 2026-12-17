@@ -87,6 +87,37 @@
       font-family: inherit;
       font-size: 13px;
     }
+    .upload-box {
+      border: 2px dashed var(--gold);
+      background: #faf5e8;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .upload-preview {
+      width: 84px;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: none;
+    }
+    .upload-info { flex: 1; min-width: 200px; }
+    .upload-btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .upload-status { font-size: 12px; color: var(--muted); margin-top: 6px; display: block; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
       font-size: 12px;
@@ -176,6 +207,7 @@
       <h2 id="formTitle">إضافة عطر جديد</h2>
       <div id="msgBox" class="msg"></div>
       <input type="hidden" id="editId">
+      <input type="hidden" id="pImgData">
       <div class="form-grid">
         <div>
           <label>اسم العطر *</label>
@@ -209,8 +241,16 @@
           <textarea id="pDesc" rows="2" placeholder="رائحة دافئة فاخرة تناسب السهرات..."></textarea>
         </div>
         <div class="full">
-          <label>رابط صورة العطر (Image URL)</label>
-          <input type="url" id="pImg" placeholder="https://...">
+          <label>صورة العطر (ارفعها مباشرة من جهازك)</label>
+          <div class="upload-box">
+            <img id="imgPreview" class="upload-preview" alt="معاينة الصورة">
+            <div class="upload-info">
+              <label for="pImgFile" class="upload-btn">اختر صورة من الجهاز</label>
+              <input type="file" id="pImgFile" accept="image/*" style="display:none;" onchange="handleImageFile(event)">
+              <span id="uploadStatus" class="upload-status">لم يتم اختيار صورة بعد</span>
+            </div>
+            <button type="button" class="btn btn-light" style="padding:7px 12px; font-size:12px;" onclick="clearImage()">إزالة</button>
+          </div>
         </div>
         <div class="full">
           <label>الأحجام والأسعار (فعّل الحجم واكتب سعره)</label>
@@ -269,6 +309,48 @@
       inp.value = cur.join(', ');
     }
 
+    function handleImageFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('uploadStatus');
+      status.textContent = 'جاري تجهيز الصورة وضغطها...';
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxWidth = 700;
+          const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById('pImgData').value = dataUrl;
+          const preview = document.getElementById('imgPreview');
+          preview.src = dataUrl;
+          preview.style.display = 'block';
+          status.textContent = 'تم اختيار الصورة وجاهزة للحفظ: ' + file.name;
+        };
+        img.onerror = function() {
+          status.textContent = 'تعذّر قراءة الصورة، جرّب صورة أخرى.';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      document.getElementById('pImgData').value = '';
+      document.getElementById('pImgFile').value = '';
+      const preview = document.getElementById('imgPreview');
+      preview.src = '';
+      preview.style.display = 'none';
+      document.getElementById('uploadStatus').textContent = 'لم يتم اختيار صورة بعد';
+    }
+
     async function load() {
       if (!sb) return;
       const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
@@ -306,13 +388,14 @@
     }
 
     async function saveProduct() {
+      if (!sb) { showMsg('تأكد من إعداد ملف config.js بشكل صحيح.', true); return; }
       const id = document.getElementById('editId').value;
       const payload = {
         name: document.getElementById('pName').value.trim(),
         category: document.getElementById('pCat').value,
         notes: document.getElementById('pNotes').value.trim(),
         description: document.getElementById('pDesc').value.trim(),
-        image_url: document.getElementById('pImg').value.trim(),
+        image_url: document.getElementById('pImgData').value.trim() || null,
         price_30: document.getElementById('en30').checked ? (Number(document.getElementById('pr30').value) || null) : null,
         price_50: document.getElementById('en50').checked ? (Number(document.getElementById('pr50').value) || null) : null,
         price_100: document.getElementById('en100').checked ? (Number(document.getElementById('pr100').value) || null) : null,
@@ -339,7 +422,17 @@
       document.getElementById('pCat').value = p.category || 'رجالي';
       document.getElementById('pNotes').value = p.notes || '';
       document.getElementById('pDesc').value = p.description || '';
-      document.getElementById('pImg').value = p.image_url || '';
+
+      if (p.image_url) {
+        document.getElementById('pImgData').value = p.image_url;
+        const preview = document.getElementById('imgPreview');
+        preview.src = p.image_url;
+        preview.style.display = 'block';
+        document.getElementById('uploadStatus').textContent = 'صورة حالية محفوظة (يمكنك اختيار صورة جديدة لاستبدالها)';
+      } else {
+        clearImage();
+      }
+
       document.getElementById('en30').checked = Boolean(p.price_30);
       document.getElementById('pr30').value = p.price_30 || '';
       document.getElementById('en50').checked = Boolean(p.price_50);
@@ -364,7 +457,8 @@
     function resetForm() {
       document.getElementById('editId').value = '';
       document.getElementById('formTitle').textContent = 'إضافة عطر جديد';
-      ['pName','pNotes','pDesc','pImg','pr30','pr50','pr100'].forEach(i => document.getElementById(i).value = '');
+      ['pName','pNotes','pDesc','pr30','pr50','pr100'].forEach(i => document.getElementById(i).value = '');
+      clearImage();
       ['en30','en50','en100'].forEach(i => document.getElementById(i).checked = true);
       document.getElementById('pBest').checked = false;
     }

@@ -17,7 +17,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(246,241,230,.93);backdro
 .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.story-art{min-height:340px;background:var(--cream2);border:1px solid var(--line);display:grid;place-items:center;padding:30px;position:relative}.story-art:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold2)}.story-art img{width:180px;height:240px;object-fit:cover;position:relative;box-shadow:var(--shadow)}.story-copy h2{font:500 42px 'Amiri',serif;margin:10px 0}.story-copy p{color:var(--muted);font-size:14px;line-height:2.2}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.feature{border-top:1px solid var(--gold2);padding-top:13px}.feature b{display:block;font:600 19px 'Cormorant Garamond',serif;direction:ltr}.feature span{font-size:11px;color:var(--muted)}
 footer{background:#1b1a16;color:var(--cream);padding:48px 24px 22px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-brand{font:600 30px 'Cormorant Garamond',serif;letter-spacing:4px;direction:ltr}.footer-brand span{display:block;font-size:10px;letter-spacing:5px}.footer-note{color:#bdb5a3;font-size:12px;line-height:2;max-width:330px}.footer-links{display:flex;gap:20px;font-size:12px;color:#d6cdbb}.copyright{max-width:1180px;margin:30px auto 0;border-top:1px solid #454137;padding-top:17px;color:#9c9587;font-size:10px;text-align:center}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:none}.overlay.show{display:block}.cart{position:fixed;top:0;left:0;height:100%;width:min(420px,100%);background:var(--white);z-index:50;transform:translateX(-105%);transition:.3s;padding:24px;display:flex;flex-direction:column}.cart.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.cart-head h3{font:500 28px 'Amiri',serif;margin:0}.close{border:0;background:none;font-size:25px;cursor:pointer}.cart-items{flex:1;overflow:auto;padding:15px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.cart-row small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:none;width:25px;height:25px;cursor:pointer}.cart-total{border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;font-weight:700}.checkout{margin-top:15px;width:100%}.empty{text-align:center;color:var(--muted);padding:55px 0;font-size:13px}
-/* نافذة تفاصيل العطر واختيار الحجم */
 .pmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.pmodal-overlay.show{display:flex}.pmodal{background:var(--white);border:1px solid var(--gold2);max-width:720px;width:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:var(--shadow);max-height:90vh;overflow:auto}.pmodal-close{position:absolute;top:10px;left:12px;border:0;background:var(--cream);width:34px;height:34px;border-radius:50%;font-size:22px;cursor:pointer;z-index:2}.pmodal-img{background:#eee7d9;min-height:280px}.pmodal-img img{width:100%;height:100%;object-fit:cover;display:block}.pmodal-body{padding:24px;display:flex;flex-direction:column;gap:12px}.pmodal-body h3{font:600 30px 'Cormorant Garamond',serif;margin:0;direction:ltr;text-align:right}.pmodal-body p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}.pmodal-price{font-size:20px;font-weight:800;color:#8f743d}.size-label{font-size:12px;font-weight:700;margin-top:4px}.sizes{display:flex;gap:8px;flex-wrap:wrap}.size-btn{border:1px solid var(--line);background:transparent;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.size-btn.active,.size-btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;gap:20px;padding-top:45px;text-align:center}.hero p{margin:auto}.hero-buttons{justify-content:center}.hero-visual{min-height:360px}.hero-visual img{height:330px;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:30px}.story-art{min-height:290px}.features{gap:10px}}
 @media(max-width:650px){.pmodal{grid-template-columns:1fr}.pmodal-img{height:240px}}
@@ -75,20 +74,19 @@ const fallbackImage = "hero.jpg";
 
 let products = [];
 let cartItems = [];
+let selectedProduct = null;
+let selectedSize = null;
+
 const money = n => n ? new Intl.NumberFormat('ar-EG').format(n) + " ج.م" : "السعر عند الطلب";
 function safeText(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-const SIZE_OPTIONS = [
-  { label: '30 مل', multiplier: 0.65 },
-  { label: '50 مل', multiplier: 1 },
-  { label: '100 مل', multiplier: 1.75 }
-];
-let selectedProduct = null;
-let selectedSize = SIZE_OPTIONS[1];
-
-function calcSizePrice(basePrice, multiplier) {
-  const b = Number(basePrice) || 0;
-  return b ? Math.round((b * multiplier) / 5) * 5 : 0;
+function getProductSizes(p) {
+  const list = [];
+  if (Number(p.price_30) > 0) list.push({ label: '30 مل', price: Number(p.price_30) });
+  if (Number(p.price_50) > 0) list.push({ label: '50 مل', price: Number(p.price_50) });
+  if (Number(p.price_100) > 0) list.push({ label: '100 مل', price: Number(p.price_100) });
+  if (!list.length && Number(p.price) > 0) list.push({ label: '50 مل', price: Number(p.price) });
+  return list;
 }
 
 function renderProducts() {
@@ -132,8 +130,9 @@ async function loadProducts() {
 function openProductModal(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
+  const available = getProductSizes(p);
   selectedProduct = p;
-  selectedSize = SIZE_OPTIONS[1];
+  selectedSize = available[0] || { label: '50 مل', price: Number(p.price) || 0 };
   document.getElementById('pmImg').src = p.image || fallbackImage;
   document.getElementById('pmTag').textContent = p.tag || 'VÉRAN';
   document.getElementById('pmName').textContent = p.name;
@@ -147,20 +146,22 @@ function closeProductModal() {
 }
 
 function renderSizeButtons() {
-  document.getElementById('pmSizes').innerHTML = SIZE_OPTIONS.map((s, idx) => `
+  const available = getProductSizes(selectedProduct);
+  document.getElementById('pmSizes').innerHTML = available.map((s, idx) => `
     <button type="button" class="size-btn ${s.label === selectedSize.label ? 'active' : ''}" onclick="selectSize(${idx})">${s.label}</button>
   `).join('');
-  document.getElementById('pmPrice').textContent = money(calcSizePrice(selectedProduct.price, selectedSize.multiplier));
+  document.getElementById('pmPrice').textContent = money(selectedSize.price);
 }
 
 function selectSize(idx) {
-  selectedSize = SIZE_OPTIONS[idx];
+  const available = getProductSizes(selectedProduct);
+  selectedSize = available[idx];
   renderSizeButtons();
 }
 
 document.getElementById('pmAddBtn').onclick = () => {
-  if (!selectedProduct) return;
-  addToCart(selectedProduct.id, selectedSize.label, calcSizePrice(selectedProduct.price, selectedSize.multiplier));
+  if (!selectedProduct || !selectedSize) return;
+  addToCart(selectedProduct.id, selectedSize.label, selectedSize.price);
   closeProductModal();
 };
 

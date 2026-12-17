@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js?v=3"></script>
   <style>
     :root {
       --bg: #f6f1e6;
@@ -649,10 +647,18 @@
       padding: 34px 16px;
       color: var(--muted);
       grid-column: 1 / -1;
+      line-height: 1.8;
+    }
+    .err-detail {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #b42318;
+      direction: ltr;
+      word-break: break-word;
     }
     .retry-btn {
       margin-top: 12px;
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
       border: 1px solid var(--ink);
       background: var(--card);
@@ -683,7 +689,7 @@
   <header>
     <nav class="nav">
       <a href="#" class="brand">
-        <img src="logo.jpg" alt="VÉRAN PARFUMS" onerror="this.onerror=null;this.style.display='none'">
+        <img id="brandLogo" src="logo.jpg" alt="VÉRAN PARFUMS">
         <div class="brand-text">
           <strong>VÉRAN</strong>
           <small>PARFUMS</small>
@@ -712,7 +718,7 @@
       </div>
     </div>
     <div class="hero-media">
-      <img src="hero.jpg" alt="Véran Parfums Bottle" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
+      <img id="heroImg" src="hero.jpg" alt="Véran Parfums Bottle">
       <span class="hero-tag">EXTRAIT DE PARFUM</span>
     </div>
   </section>
@@ -770,7 +776,7 @@
 
   <section class="section" id="about">
     <div class="about">
-      <img src="hero.jpg" alt="VÉRAN Philosophy" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
+      <img id="aboutImg" src="hero.jpg" alt="VÉRAN Philosophy">
       <div>
         <span class="eyebrow">Our Philosophy</span>
         <h2>الفخامة في أبسط تفاصيلها.</h2>
@@ -802,7 +808,7 @@
   <div class="overlay" id="productModal">
     <div class="modal">
       <button class="close-x" type="button" onclick="closeModal('productModal')" aria-label="إغلاق">×</button>
-      <img id="mImg" class="modal-img" src="" alt="" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
+      <img id="mImg" class="modal-img" src="" alt="">
       <div class="card-cat" id="mCat"></div>
       <h3 id="mTitle" style="font-size:22px; font-weight:800; margin-bottom:6px;"></h3>
       <div class="card-notes" id="mNotes" style="margin-bottom:10px;"></div>
@@ -874,49 +880,60 @@
     </div>
   </div>
 
+  <script src="config.js?v=4"></script>
   <script>
-    const FALLBACK_URL = 'https://nkrhkbnmlkislzfhnudk.supabase.co';
-    const FALLBACK_KEY = 'sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft';
-    const WA_NUMBER = '201010696422';
+    var FALLBACK_URL = 'https://nkrhkbnmlkislzfhnudk.supabase.co';
+    var FALLBACK_KEY = 'sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft';
+    var WA_NUMBER = '201010696422';
 
-    const PLACEHOLDER_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
-        <rect width="400" height="500" fill="#eee5d3"/>
-        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#977d3f" font-family="serif" font-size="36" letter-spacing="4">VÉRAN</text>
-        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#6c665a" font-family="sans-serif" font-size="14" letter-spacing="6">PARFUMS</text>
-      </svg>`
+    var PLACEHOLDER_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">' +
+      '<rect width="400" height="500" fill="#eee5d3"/>' +
+      '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#977d3f" font-family="serif" font-size="36" letter-spacing="4">VÉRAN</text>' +
+      '<text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#6c665a" font-family="sans-serif" font-size="14" letter-spacing="6">PARFUMS</text>' +
+      '</svg>'
     );
 
-    const cfg = window.CONFIG || window.APP_CONFIG || {};
-    const SUPABASE_URL = String(cfg.SUPABASE_URL || window.SUPABASE_URL || FALLBACK_URL).replace(/\/+$/, '');
-    const SUPABASE_KEY = String(cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || FALLBACK_KEY);
+    var cfg = window.CONFIG || window.APP_CONFIG || {};
+    var SUPABASE_URL = String(cfg.SUPABASE_URL || window.SUPABASE_URL || FALLBACK_URL).replace(/\/+$/, '');
+    var SUPABASE_KEY = String(cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || FALLBACK_KEY);
 
-    let sb = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      }
-    } catch (e) {
-      sb = null;
-    }
-
-    const waBase = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن عطور VÉRAN PARFUMS')}`;
+    var waBase = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('مرحباً، أريد الاستفسار عن عطور VÉRAN PARFUMS');
     document.getElementById('floatWa').href = waBase;
     document.getElementById('footerWa').href = waBase;
 
-    const QUICK_NOTES = ['الكل', 'عود', 'عنبر', 'فانيليا', 'مسك', 'توباكو', 'أخشاب', 'زهور', 'حمضيات', 'سويت'];
-    let allProducts = [];
-    let selectedCat = 'all';
-    let selectedNote = 'الكل';
-    let currentProduct = null;
-    let currentSize = null;
-    let gpsLink = '';
+    function attachFallback(imgEl, hideInstead) {
+      if (!imgEl) return;
+      imgEl.addEventListener('error', function () {
+        if (hideInstead) {
+          imgEl.style.display = 'none';
+        } else if (imgEl.src !== PLACEHOLDER_IMG) {
+          imgEl.src = PLACEHOLDER_IMG;
+        }
+      });
+      if (imgEl.complete && imgEl.naturalWidth === 0) {
+        if (hideInstead) imgEl.style.display = 'none';
+        else imgEl.src = PLACEHOLDER_IMG;
+      }
+    }
+    attachFallback(document.getElementById('brandLogo'), true);
+    attachFallback(document.getElementById('heroImg'), false);
+    attachFallback(document.getElementById('aboutImg'), false);
+    attachFallback(document.getElementById('mImg'), false);
+
+    var QUICK_NOTES = ['الكل', 'عود', 'عنبر', 'فانيليا', 'مسك', 'توباكو', 'أخشاب', 'زهور', 'حمضيات', 'سويت'];
+    var allProducts = [];
+    var selectedCat = 'all';
+    var selectedNote = 'الكل';
+    var currentProduct = null;
+    var currentSize = null;
+    var gpsLink = '';
 
     function readCartStorage() {
       try {
-        const parsed = JSON.parse(localStorage.getItem('veran_cart') || '[]');
+        var parsed = JSON.parse(localStorage.getItem('veran_cart') || '[]');
         return Array.isArray(parsed) ? parsed : [];
-      } catch {
+      } catch (e) {
         return [];
       }
     }
@@ -924,13 +941,14 @@
     function writeCartStorage(data) {
       try {
         localStorage.setItem('veran_cart', JSON.stringify(data));
-      } catch {}
+      } catch (e) {}
     }
 
-    let cart = readCartStorage();
+    var cart = readCartStorage();
 
     function escapeHtml(str) {
-      return String(str ?? '')
+      var val = (str === null || str === undefined) ? '' : str;
+      return String(val)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -939,7 +957,7 @@
     }
 
     function safeImgSrc(url) {
-      const s = String(url || '').trim();
+      var s = String(url || '').trim();
       if (!s) return PLACEHOLDER_IMG;
       if (/^(https?:\/\/|data:image\/)/i.test(s)) return s;
       if (/^[\w\-./]+\.(jpg|jpeg|png|webp|gif)$/i.test(s)) return s;
@@ -947,14 +965,18 @@
     }
 
     function normalizeCat(c) {
-      const s = String(c || '').toLowerCase();
-      if (s.includes('رجالي') || s === 'men' || s === 'male') return { key: 'men', label: 'رجالي' };
-      if (s.includes('حريمي') || s.includes('نسائي') || s === 'women' || s === 'female') return { key: 'women', label: 'حريمي' };
+      var s = String(c || '').toLowerCase();
+      if (s.indexOf('رجالي') !== -1 || s === 'men' || s === 'male') return { key: 'men', label: 'رجالي' };
+      if (s.indexOf('حريمي') !== -1 || s.indexOf('نسائي') !== -1 || s === 'women' || s === 'female') return { key: 'women', label: 'حريمي' };
       return { key: 'unisex', label: 'يونيسكس' };
     }
 
+    function isBest(p) {
+      return p.is_bestseller === true || p.is_bestseller === 'true' || p.is_bestseller === 1;
+    }
+
     function getSizes(p) {
-      const list = [];
+      var list = [];
       if (Number(p.price_30) > 0) list.push({ label: '30ml', price: Number(p.price_30) });
       if (Number(p.price_50) > 0) list.push({ label: '50ml', price: Number(p.price_50) });
       if (Number(p.price_100) > 0) list.push({ label: '100ml', price: Number(p.price_100) });
@@ -963,7 +985,374 @@
     }
 
     function parseNotes(str) {
-      return String(str || '').split(/[,،\n|-]+/).map(s => s.trim()).filter(Boolean);
+      return String(str || '').split(/[,،\n|-]+/).map(function (s) { return s.trim(); }).filter(Boolean);
     }
 
-    function renderNotes
+    function renderNotesBar() {
+      var el = document.getElementById('notesFilter');
+      el.innerHTML = QUICK_NOTES.map(function (n) {
+        return '<button type="button" class="note-chip ' + (selectedNote === n ? 'active' : '') + '" data-note="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
+      }).join('');
+    }
+
+    document.getElementById('notesFilter').addEventListener('click', function (e) {
+      var btn = e.target.closest('.note-chip');
+      if (!btn) return;
+      selectedNote = btn.getAttribute('data-note');
+      renderNotesBar();
+      renderProducts();
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function productCardHTML(p) {
+      var sizes = getSizes(p);
+      var minPrice = sizes.length ? Math.min.apply(null, sizes.map(function (s) { return s.price; })) : 0;
+      var cat = normalizeCat(p.category);
+      var notes = parseNotes(p.notes).slice(0, 3);
+      var notesHtml = notes.length
+        ? '<div class="card-notes">' + notes.map(function (n) { return '<span>' + escapeHtml(n) + '</span>'; }).join('') + '</div>'
+        : '';
+      return (
+        '<div class="card">' +
+          '<div class="card-img">' +
+            '<img src="' + escapeHtml(safeImgSrc(p.image_url)) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" data-card-img="1">' +
+            (isBest(p) ? '<span class="badge">الأكثر طلباً</span>' : '') +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-cat">' + escapeHtml(cat.label) + '</div>' +
+            '<div class="card-title">' + escapeHtml(p.name) + '</div>' +
+            notesHtml +
+            '<div class="card-foot">' +
+              '<div class="price"><small>يبدأ من</small>' + (minPrice ? minPrice + ' ج.م' : 'حسب الطلب') + '</div>' +
+              '<button type="button" class="add-btn" data-open-id="' + escapeHtml(p.id) + '">اختر الحجم +</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function wireCardImages(container) {
+      if (!container) return;
+      container.querySelectorAll('img[data-card-img="1"]').forEach(function (img) {
+        attachFallback(img, false);
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var openBtn = e.target.closest('[data-open-id]');
+      if (openBtn) openProduct(openBtn.getAttribute('data-open-id'));
+    });
+
+    function renderProducts() {
+      var q = document.getElementById('searchInput').value.trim().toLowerCase();
+      var filtered = allProducts.filter(function (p) {
+        if (!p) return false;
+        var cat = normalizeCat(p.category).key;
+        var matchCat = selectedCat === 'all' || cat === selectedCat;
+        var text = (String(p.name || '') + ' ' + String(p.notes || '') + ' ' + String(p.description || '')).toLowerCase();
+        var matchNote = selectedNote === 'الكل' || text.indexOf(selectedNote.toLowerCase()) !== -1;
+        var matchSearch = !q || text.indexOf(q) !== -1;
+        return matchCat && matchNote && matchSearch;
+      });
+
+      var grid = document.getElementById('productsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">لا توجد عطور مطابقة لبحثك حالياً.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(productCardHTML).join('');
+      wireCardImages(grid);
+    }
+
+    function renderBestsellers() {
+      var best = allProducts.filter(function (p) { return p && isBest(p); });
+      var sec = document.getElementById('bestsellers');
+      var grid = document.getElementById('bestsellersGrid');
+      if (best.length) {
+        sec.style.display = 'block';
+        grid.innerHTML = best.map(productCardHTML).join('');
+        wireCardImages(grid);
+      } else {
+        sec.style.display = 'none';
+      }
+    }
+
+    function openProduct(id) {
+      var p = allProducts.find(function (x) { return x && String(x.id) === String(id); });
+      if (!p) return;
+      currentProduct = p;
+      var sizes = getSizes(p);
+      currentSize = sizes[0] || { label: '50ml', price: 0 };
+
+      document.getElementById('mImg').src = safeImgSrc(p.image_url);
+      document.getElementById('mCat').textContent = normalizeCat(p.category).label;
+      document.getElementById('mTitle').textContent = p.name || '';
+      document.getElementById('mDesc').textContent = p.description || '';
+      document.getElementById('mNotes').innerHTML = parseNotes(p.notes).map(function (n) {
+        return '<span>' + escapeHtml(n) + '</span>';
+      }).join('');
+
+      document.getElementById('mSizes').innerHTML = sizes.length
+        ? sizes.map(function (s, i) {
+            return (
+              '<button type="button" class="size-opt ' + (i === 0 ? 'active' : '') + '" data-label="' + escapeHtml(s.label) + '" data-price="' + s.price + '">' +
+                '<strong>' + escapeHtml(s.label) + '</strong>' +
+                '<span>' + s.price + ' ج.م</span>' +
+              '</button>'
+            );
+          }).join('')
+        : '<button type="button" class="size-opt active" data-label="50ml" data-price="0"><strong>50ml</strong><span>حسب الطلب</span></button>';
+
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    document.getElementById('mSizes').addEventListener('click', function (e) {
+      var btn = e.target.closest('.size-opt');
+      if (!btn) return;
+      document.querySelectorAll('.size-opt').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentSize = { label: btn.getAttribute('data-label'), price: Number(btn.getAttribute('data-price')) || 0 };
+    });
+
+    function addSelectedToCart() {
+      if (!currentProduct || !currentSize) return;
+      var key = String(currentProduct.id) + '_' + currentSize.label;
+      var existing = cart.find(function (i) { return i.key === key; });
+      if (existing) {
+        existing.qty = (Number(existing.qty) || 1) + 1;
+      } else {
+        cart.push({
+          key: key,
+          name: currentProduct.name,
+          size: currentSize.label,
+          price: Number(currentSize.price) || 0,
+          qty: 1
+        });
+      }
+      saveCart();
+      closeModal('productModal');
+      openCart();
+    }
+
+    function saveCart() {
+      writeCartStorage(cart);
+      var count = cart.reduce(function (a, b) { return a + (Number(b.qty) || 0); }, 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    function changeQty(key, delta) {
+      var item = cart.find(function (i) { return i.key === key; });
+      if (!item) return;
+      item.qty = (Number(item.qty) || 0) + delta;
+      if (item.qty <= 0) cart = cart.filter(function (i) { return i.key !== key; });
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      if (!cart.length) return;
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      var box = document.getElementById('cartItems');
+      var form = document.getElementById('checkoutForm');
+      var clearBtn = document.getElementById('clearCartBtn');
+      if (!cart.length) {
+        box.innerHTML = '<div class="empty">السلة فارغة حالياً — اختر عطرك المفضل أولاً.</div>';
+        form.style.display = 'none';
+        clearBtn.style.display = 'none';
+        return;
+      }
+      box.innerHTML = cart.map(function (i) {
+        var price = Number(i.price) || 0;
+        var qty = Number(i.qty) || 1;
+        return (
+          '<div class="cart-item">' +
+            '<div>' +
+              '<strong>' + escapeHtml(i.name) + ' (' + escapeHtml(i.size) + ')</strong>' +
+              '<small>' + price + ' ج.م × ' + qty + ' = ' + (price * qty) + ' ج.م</small>' +
+            '</div>' +
+            '<div class="qty-ctrl">' +
+              '<button type="button" data-qty-key="' + escapeHtml(i.key) + '" data-delta="-1">-</button>' +
+              '<span>' + qty + '</span>' +
+              '<button type="button" data-qty-key="' + escapeHtml(i.key) + '" data-delta="1">+</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      var total = cart.reduce(function (a, b) { return a + ((Number(b.price) || 0) * (Number(b.qty) || 1)); }, 0);
+      document.getElementById('cartTotal').textContent = total > 0 ? total + ' ج.م' : 'يُحدد عند التأكيد';
+      form.style.display = 'block';
+      clearBtn.style.display = 'inline-block';
+    }
+
+    document.getElementById('cartItems').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-qty-key]');
+      if (!btn) return;
+      changeQty(btn.getAttribute('data-qty-key'), Number(btn.getAttribute('data-delta')));
+    });
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.querySelectorAll('.overlay').forEach(function (ov) {
+      ov.addEventListener('click', function (e) {
+        if (e.target === ov) ov.classList.remove('open');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.overlay.open').forEach(function (ov) { ov.classList.remove('open'); });
+      }
+    });
+
+    function getLocation() {
+      var btn = document.getElementById('locBtn');
+      if (!navigator.geolocation) {
+        alert('المتصفح لا يدعم تحديد الموقع.');
+        return;
+      }
+      btn.textContent = 'جاري تحديد الموقع...';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        gpsLink = 'https://maps.google.com/?q=' + pos.coords.latitude + ',' + pos.coords.longitude;
+        btn.textContent = 'تم حفظ موقعك على الخريطة ✓';
+      }, function () {
+        btn.textContent = '📍 تعذّر تحديد الموقع (اكتب العنوان فقط)';
+      });
+    }
+
+    function sendOrderToWhatsApp() {
+      var name = document.getElementById('custName').value.trim();
+      var phone = document.getElementById('custPhone').value.trim();
+      var gov = document.getElementById('custGov').value.trim();
+      var address = document.getElementById('custAddress').value.trim();
+      var pay = document.getElementById('custPay').value;
+      var notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !phone || !gov || !address) {
+        alert('من فضلك املأ الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل.');
+        return;
+      }
+
+      var itemsText = cart.map(function (i, idx) {
+        var sub = (Number(i.price) || 0) * (Number(i.qty) || 1);
+        return (idx + 1) + '. ' + i.name + ' (' + i.size + ') × ' + i.qty + ' = ' + (sub > 0 ? sub + ' ج.م' : 'حسب الطلب');
+      }).join('\n');
+      var total = cart.reduce(function (a, b) { return a + ((Number(b.price) || 0) * (Number(b.qty) || 1)); }, 0);
+
+      var msg = 'طلب جديد من موقع VÉRAN PARFUMS\n\n';
+      msg += '*المنتجات:*\n' + itemsText + '\n\n';
+      msg += '*الإجمالي:* ' + (total > 0 ? total + ' ج.م' : 'يُحدد عند التأكيد') + '\n';
+      msg += '------------------\n';
+      msg += '*الاسم:* ' + name + '\n';
+      msg += '*الموبايل:* ' + phone + '\n';
+      msg += '*المحافظة:* ' + gov + '\n';
+      msg += '*العنوان:* ' + address + '\n';
+      if (gpsLink) msg += '*الموقع على الخريطة:* ' + gpsLink + '\n';
+      msg += '*طريقة الدفع:* ' + pay + '\n';
+      if (notes) msg += '*ملاحظات:* ' + notes + '\n';
+
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.cat-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        selectedCat = btn.getAttribute('data-cat');
+        renderProducts();
+      });
+    });
+
+    function showLoadError(msg, detail) {
+      var grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      grid.innerHTML =
+        '<div class="empty">' +
+          '<div>' + escapeHtml(msg) + '</div>' +
+          (detail ? '<div class="err-detail">' + escapeHtml(detail) + '</div>' : '') +
+          '<button type="button" class="retry-btn" onclick="loadProducts()">إعادة المحاولة</button>' +
+        '</div>';
+    }
+
+    function fetchWithTimeout(url, headers, timeoutMs) {
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+      return fetch(url, {
+        method: 'GET',
+        headers: headers,
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      }).finally(function () {
+        if (timer) clearTimeout(timer);
+      });
+    }
+
+    function fetchProductsDirect(ordered) {
+      var headers = { 'apikey': SUPABASE_KEY, 'Accept': 'application/json' };
+      if (SUPABASE_KEY.indexOf('eyJ') === 0) {
+        headers['Authorization'] = 'Bearer ' + SUPABASE_KEY;
+      }
+      var url = SUPABASE_URL + '/rest/v1/products?select=*' + (ordered ? '&order=id.desc' : '');
+      return fetchWithTimeout(url, headers, 12000).then(function (resp) {
+        return resp.text().then(function (text) {
+          var json = null;
+          try { json = text ? JSON.parse(text) : null; } catch (e) {}
+          if (!resp.ok) {
+            var errMsg = (json && (json.message || json.error || json.details)) || ('HTTP ' + resp.status);
+            return { data: null, error: { message: errMsg } };
+          }
+          return { data: Array.isArray(json) ? json : [], error: null };
+        });
+      });
+    }
+
+    function loadProducts() {
+      var grid = document.getElementById('productsGrid');
+      grid.innerHTML = '<div class="empty">جاري تحميل العطور...</div>';
+
+      fetchProductsDirect(true).then(function (res) {
+        if (res.error && /id|order|column/i.test(String(res.error.message || ''))) {
+          return fetchProductsDirect(false);
+        }
+        return res;
+      }).then(function (res) {
+        if (res.error) {
+          showLoadError('تعذّر تحميل العطور حالياً.', res.error.message);
+          return;
+        }
+        try {
+          allProducts = res.data || [];
+          renderBestsellers();
+          renderProducts();
+        } catch (renderErr) {
+          showLoadError('حدث خطأ أثناء عرض العطور.', renderErr && renderErr.message ? renderErr.message : String(renderErr));
+        }
+      }).catch(function (err) {
+        var isTimeout = err && err.name === 'AbortError';
+        showLoadError(
+          isTimeout ? 'انتهى وقت الاتصال بالسيرفر (تحقق من الإنترنت أو حجم صور العطور).' : 'تعذّر الاتصال بقاعدة البيانات.',
+          err && err.message ? err.message : String(err)
+        );
+      });
+    }
+
+    try {
+      renderNotesBar();
+      saveCart();
+      loadProducts();
+    } catch (initErr) {
+      showLoadError('حدث خطأ في تشغيل الصفحة.', initErr && initErr.message ? initErr.message : String(initErr));
+    }
+  </script>
+</body>
+</html>

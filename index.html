@@ -853,11 +853,93 @@
     </div>
   </div>
 
-  <script>
+  
     const cfg = window.CONFIG || window.APP_CONFIG || {};
     const SUPABASE_URL = cfg.SUPABASE_URL || window.SUPABASE_URL || '';
     const SUPABASE_KEY = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || '';
     const RAW_WA = String(cfg.WHATSAPP_NUMBER || window.WHATSAPP_NUMBER || '201095949299').replace(/\D/g, '');
+    const WA_NUMBER = RAW_WA.startsWith('0') ? '2' + RAW_WA : RAW_WA;
+
+    const waBase = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن عطور VÉRAN PARFUMS')}`;
+    document.getElementById('floatWa').href = waBase;
+    document.getElementById('footerWa').href = waBase;
+
+    const sb = (SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    const QUICK_NOTES = ['الكل', 'عود', 'عنبر', 'فانيليا', 'مسك', 'توباكو', 'أخشاب', 'زهور', 'حمضيات', 'سويت'];
+    let allProducts = [];
+    let selectedCat = 'all';
+    let selectedNote = 'الكل';
+    let currentProduct = null;
+    let currentSize = null;
+    let cart = JSON.parse(localStorage.getItem('veran_cart') || '[]');
+    let gpsLink = '';
+
+    function normalizeCat(c) {
+      const s = String(c || '').toLowerCase();
+      if (s.includes('رجالي') || s === 'men' || s === 'male') return { key: 'men', label: 'رجالي' };
+      if (s.includes('حريمي') || s.includes('نسائي') || s === 'women' || s === 'female') return { key: 'women', label: 'حريمي' };
+      return { key: 'unisex', label: 'يونيسكس' };
+    }
+
+    function getSizes(p) {
+      const list = [];
+      if (Number(p.price_30) > 0) list.push({ label: '30ml', price: Number(p.price_30) });
+      if (Number(p.price_50) > 0) list.push({ label: '50ml', price: Number(p.price_50) });
+      if (Number(p.price_100) > 0) list.push({ label: '100ml', price: Number(p.price_100) });
+      if (!list.length && Number(p.price) > 0) list.push({ label: '50ml', price: Number(p.price) });
+      return list;
+    }
+
+    function parseNotes(str) {
+      return String(str || '').split(/[,،-]/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderNotesBar() {
+      const el = document.getElementById('notesFilter');
+      el.innerHTML = QUICK_NOTES.map(n => `
+        <button class="note-chip ${selectedNote === n ? 'active' : ''}" onclick="pickNote('${n}')">${n}</button>
+      `).join('');
+    }
+
+    function pickNote(n) {
+      selectedNote = n;
+      renderNotesBar();
+      renderProducts();
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function productCardHTML(p) {
+      const sizes = getSizes(p);
+      const minPrice = sizes.length ? Math.min(...sizes.map(s => s.price)) : 0;
+      const cat = normalizeCat(p.category);
+      const notes = parseNotes(p.notes).slice(0, 3);
+      return `
+        <div class="card">
+          <div class="card-img">
+            <img src="${p.image_url || 'hero.jpg'}" alt="${p.name}" onerror="this.src='hero.jpg'">
+            ${p.is_bestseller ? '<span class="badge">الأكثر طلباً</span>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${cat.label}</div>
+            <div class="card-title">${p.name}</div>
+            ${notes.length ? `<div class="card-notes">${notes.map(n => `<span>${n}</span>`).join('')}</div>` : ''}
+            <div class="card-foot">
+              <div class="price">
+                <small>يبدأ من</small>
+                ${minPrice ? minPrice + ' ج.م' : 'حسب الطلب'}
+              </div>
+              <button class="add-btn" onclick="openProduct('${p.id}')">اختر الحجم +</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  <script>
+    const cfg = window.CONFIG || window.APP_CONFIG || {};
+    const SUPABASE_URL = cfg.SUPABASE_URL || window.SUPABASE_URL || '';
+    const SUPABASE_KEY = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || '';
+    const RAW_WA = String(cfg.WHATSAPP_NUMBER || window.WHATSAPP_NUMBER || '201010696422').replace(/\D/g, '');
     const WA_NUMBER = RAW_WA.startsWith('0') ? '2' + RAW_WA : RAW_WA;
 
     const waBase = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن عطور VÉRAN PARFUMS')}`;
@@ -1137,5 +1219,6 @@
     saveCart();
     loadProducts();
   </script>
+
 </body>
 </html>

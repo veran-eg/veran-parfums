@@ -6,7 +6,7 @@
   <title>لوحة التحكم | VÉRAN PARFUMS</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
+  <script src="config.js?v=2"></script>
   <style>
     :root {
       --bg: #f6f1e6;
@@ -46,6 +46,7 @@
       cursor: pointer;
       text-decoration: none;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-light { background: var(--card); color: var(--ink); border-color: var(--border); }
     .btn-danger { background: var(--danger); border-color: var(--danger); }
     .stats {
@@ -106,18 +107,16 @@
       background: var(--bg);
       display: none;
     }
-    .upload-info { flex: 1; min-width: 200px; }
-    .upload-btn {
-      display: inline-block;
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
+    .upload-info { flex: 1; min-width: 220px; }
+    .file-input {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 700;
       cursor: pointer;
     }
-    .upload-status { font-size: 12px; color: var(--muted); margin-top: 6px; display: block; }
+    .upload-status { font-size: 12px; color: var(--muted); margin-top: 6px; display: block; font-weight: 600; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .chip {
       font-size: 12px;
@@ -175,14 +174,15 @@
     .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .actions button { padding: 5px 10px; font-size: 11px; }
     .msg {
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-radius: 10px;
       font-size: 13px;
+      font-weight: 700;
       margin-bottom: 12px;
       display: none;
     }
-    .msg.ok { display: block; background: #e8f7ee; color: #17693a; }
-    .msg.err { display: block; background: #fdecec; color: var(--danger); }
+    .msg.ok { display: block; background: #e8f7ee; color: #17693a; border: 1px solid #b8e6ca; }
+    .msg.err { display: block; background: #fdecec; color: var(--danger); border: 1px solid #f5c2c0; }
     @media (max-width: 700px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
       .form-grid, .sizes-grid { grid-template-columns: 1fr; }
@@ -211,7 +211,7 @@
       <div class="form-grid">
         <div>
           <label>اسم العطر *</label>
-          <input type="text" id="pName" placeholder="مثال: توباكو عود">
+          <input type="text" id="pName" placeholder="مثال: ناكسس">
         </div>
         <div>
           <label>التصنيف</label>
@@ -223,7 +223,7 @@
         </div>
         <div class="full">
           <label>النوتات العطرية (افصل بينها بفاصلة)</label>
-          <input type="text" id="pNotes" placeholder="مثال: عود, عنبر, فانيليا">
+          <input type="text" id="pNotes" placeholder="مثال: حمضيات, عود, فانيليا">
           <div class="chips">
             <span class="chip" onclick="addNote('عود')">+ عود</span>
             <span class="chip" onclick="addNote('عنبر')">+ عنبر</span>
@@ -241,12 +241,11 @@
           <textarea id="pDesc" rows="2" placeholder="رائحة دافئة فاخرة تناسب السهرات..."></textarea>
         </div>
         <div class="full">
-          <label>صورة العطر (ارفعها مباشرة من جهازك)</label>
+          <label>صورة العطر (اختارها مباشرة من جهازك)</label>
           <div class="upload-box">
             <img id="imgPreview" class="upload-preview" alt="معاينة الصورة">
             <div class="upload-info">
-              <label for="pImgFile" class="upload-btn">📁 رفع صورة من الجهاز</label>
-              <input type="file" id="pImgFile" accept="image/*" style="display:none;" onchange="handleImageFile(event)">
+              <input type="file" id="pImgFile" class="file-input" accept="image/*" onchange="handleImageFile(event)">
               <span id="uploadStatus" class="upload-status">لم يتم اختيار صورة بعد</span>
             </div>
             <button type="button" class="btn btn-light" style="padding:7px 12px; font-size:12px;" onclick="clearImage()">إزالة</button>
@@ -274,7 +273,7 @@
         </div>
       </div>
       <div style="display:flex; gap:10px; margin-top:14px;">
-        <button class="btn" onclick="saveProduct()">حفظ العطر</button>
+        <button id="saveBtn" class="btn" onclick="saveProduct()">حفظ العطر</button>
         <button class="btn btn-light" onclick="resetForm()">مسح / إضافة جديد</button>
       </div>
     </div>
@@ -289,17 +288,21 @@
   </div>
 
   <script>
+    const FALLBACK_URL = 'https://nkrhkbnmlkislzfhnudk.supabase.co';
+    const FALLBACK_KEY = 'sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft';
+
     const cfg = window.CONFIG || window.APP_CONFIG || {};
-    const SUPABASE_URL = cfg.SUPABASE_URL || window.SUPABASE_URL || '';
-    const SUPABASE_KEY = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || '';
-    const sb = (SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const SUPABASE_URL = cfg.SUPABASE_URL || window.SUPABASE_URL || FALLBACK_URL;
+    const SUPABASE_KEY = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || FALLBACK_KEY;
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let items = [];
 
     function showMsg(text, isErr) {
       const box = document.getElementById('msgBox');
       box.textContent = text;
       box.className = 'msg ' + (isErr ? 'err' : 'ok');
-      setTimeout(() => box.className = 'msg', 3500);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function addNote(n) {
@@ -313,13 +316,13 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const status = document.getElementById('uploadStatus');
-      status.textContent = 'جاري تجهيز الصورة وضغطها...';
+      status.textContent = 'جاري تجهيز الصورة...';
 
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          const maxWidth = 700;
+          const maxWidth = 550;
           const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
           const canvas = document.createElement('canvas');
           canvas.width = Math.round(img.width * scale);
@@ -327,15 +330,15 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.68);
           document.getElementById('pImgData').value = dataUrl;
           const preview = document.getElementById('imgPreview');
           preview.src = dataUrl;
           preview.style.display = 'block';
-          status.textContent = 'تم رفع الصورة وجاهزة للحفظ: ' + file.name;
+          status.textContent = '✅ تم تجهيز الصورة بنجاح: ' + file.name;
         };
         img.onerror = function() {
-          status.textContent = 'تعذّر قراءة الصورة، جرّب صورة أخرى.';
+          status.textContent = '❌ تعذّر قراءة الصورة، جرّب صورة أخرى.';
         };
         img.src = e.target.result;
       };
@@ -352,12 +355,158 @@
     }
 
     async function load() {
-      if (!sb) {
-        showMsg('تأكد من إعداد ملف config.js بشكل صحيح.', true);
+      const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
+      if (error) {
+        showMsg('خطأ في الاتصال بـ Supabase: ' + error.message, true);
+        document.getElementById('list').innerHTML = '<div style="color:#b42318;">تعذّر تحميل العطور.</div>';
         return;
       }
-      const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
-      if (error) { showMsg('خطأ في تحميل المنتجات: ' + error.message, true); return; }
       items = data || [];
       document.getElementById('sTotal').textContent = items.length;
-      document.getElementById('sBest').textContent = items.filter(
+      document.getElementById('sBest').textContent = items.filter(x => x.is_bestseller).length;
+      document.getElementById('sMen').textContent = items.filter(x => String(x.category).includes('رجالي') || x.category === 'men').length;
+      document.getElementById('sWomen').textContent = items.filter(x => String(x.category).includes('حريمي') || x.category === 'women').length;
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById('adminSearch').value.trim().toLowerCase();
+      const filtered = items.filter(p => !q || `${p.name || ''} ${p.notes || ''} ${p.category || ''}`.toLowerCase().includes(q));
+      document.getElementById('list').innerHTML = filtered.map(p => `
+        <div class="item">
+          <img src="${p.image_url || 'hero.jpg'}" onerror="this.src='hero.jpg'">
+          <div class="item-body">
+            <h3>${p.name} ${p.is_bestseller ? '⭐' : ''}</h3>
+            <div class="item-meta">${p.category || 'يونيسكس'} ${p.notes ? '• ' + p.notes : ''}</div>
+            <div class="item-meta">
+              ${p.price_30 ? '30ml: ' + p.price_30 + ' | ' : ''}
+              ${p.price_50 ? '50ml: ' + p.price_50 + ' | ' : ''}
+              ${p.price_100 ? '100ml: ' + p.price_100 : ''}
+            </div>
+            <div class="actions">
+              <button class="btn btn-light" onclick="editItem('${p.id}')">تعديل</button>
+              <button class="btn btn-light" onclick="toggleBest('${p.id}', ${!p.is_bestseller})">${p.is_bestseller ? 'إزالة من الأكثر طلباً' : 'تمييز كالأكثر طلباً'}</button>
+              <button class="btn btn-danger" onclick="delItem('${p.id}')">حذف</button>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<div style="color:#6c665a;">لا توجد عطور حتى الآن.</div>';
+    }
+
+    async function saveProduct() {
+      const btn = document.getElementById('saveBtn');
+      const id = document.getElementById('editId').value;
+      const name = document.getElementById('pName').value.trim();
+
+      if (!name) {
+        showMsg('من فضلك اكتب اسم العطر أولاً.', true);
+        return;
+      }
+
+      const basePayload = {
+        name: name,
+        category: document.getElementById('pCat').value,
+        image_url: document.getElementById('pImgData').value.trim() || null,
+        price_30: document.getElementById('en30').checked ? (Number(document.getElementById('pr30').value) || null) : null,
+        price_50: document.getElementById('en50').checked ? (Number(document.getElementById('pr50').value) || null) : null,
+        price_100: document.getElementById('en100').checked ? (Number(document.getElementById('pr100').value) || null) : null
+      };
+
+      const fullPayload = {
+        ...basePayload,
+        notes: document.getElementById('pNotes').value.trim(),
+        description: document.getElementById('pDesc').value.trim(),
+        is_bestseller: document.getElementById('pBest').checked
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+
+      let res = id
+        ? await sb.from('products').update(fullPayload).eq('id', id)
+        : await sb.from('products').insert([fullPayload]);
+
+      // لو الأعمدة الجديدة لسه مش مضافة في جدول Supabase، يحفظ البيانات الأساسية تلقائي
+      if (res.error && String(res.error.message || '').toLowerCase().includes('column')) {
+        res = id
+          ? await sb.from('products').update(basePayload).eq('id', id)
+          : await sb.from('products').insert([basePayload]);
+        if (!res.error) {
+          showMsg('تم حفظ العطر والصورة بنجاح! (شغّل كود الـ SQL في Supabase عشان النوتات والأكثر طلباً تتحفظ).', false);
+          btn.disabled = false;
+          btn.textContent = 'حفظ العطر';
+          resetForm();
+          load();
+          return;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'حفظ العطر';
+
+      if (res.error) {
+        showMsg('فشل الحفظ: ' + res.error.message, true);
+        return;
+      }
+
+      showMsg(id ? 'تم تحديث العطر بنجاح!' : 'تم إضافة العطر والصورة بنجاح!', false);
+      resetForm();
+      load();
+    }
+
+    function editItem(id) {
+      const p = items.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById('editId').value = p.id;
+      document.getElementById('formTitle').textContent = 'تعديل عطر: ' + p.name;
+      document.getElementById('pName').value = p.name || '';
+      document.getElementById('pCat').value = p.category || 'رجالي';
+      document.getElementById('pNotes').value = p.notes || '';
+      document.getElementById('pDesc').value = p.description || '';
+
+      if (p.image_url) {
+        document.getElementById('pImgData').value = p.image_url;
+        const preview = document.getElementById('imgPreview');
+        preview.src = p.image_url;
+        preview.style.display = 'block';
+        document.getElementById('uploadStatus').textContent = 'صورة حالية محفوظة (يمكنك اختيار غيرها لاستبدالها)';
+      } else {
+        clearImage();
+      }
+
+      document.getElementById('en30').checked = Boolean(p.price_30);
+      document.getElementById('pr30').value = p.price_30 || '';
+      document.getElementById('en50').checked = Boolean(p.price_50);
+      document.getElementById('pr50').value = p.price_50 || '';
+      document.getElementById('en100').checked = Boolean(p.price_100);
+      document.getElementById('pr100').value = p.price_100 || '';
+      document.getElementById('pBest').checked = Boolean(p.is_bestseller);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function toggleBest(id, val) {
+      const { error } = await sb.from('products').update({ is_bestseller: val }).eq('id', id);
+      if (error) { showMsg('خطأ: ' + error.message, true); return; }
+      load();
+    }
+
+    async function delItem(id) {
+      if (!confirm('متأكد من حذف هذا العطر؟')) return;
+      const { error } = await sb.from('products').delete().eq('id', id);
+      if (error) { showMsg('خطأ في الحذف: ' + error.message, true); return; }
+      load();
+    }
+
+    function resetForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('formTitle').textContent = 'إضافة عطر جديد';
+      ['pName','pNotes','pDesc','pr30','pr50','pr100'].forEach(i => document.getElementById(i).value = '');
+      clearImage();
+      ['en30','en50','en100'].forEach(i => document.getElementById(i).checked = true);
+      document.getElementById('pBest').checked = false;
+    }
+
+    load();
+  </script>
+</body>
+</html>

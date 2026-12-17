@@ -1,246 +1,1141 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f1e6">
-<meta name="description" content="VÉRAN PARFUMS — عطور مختارة بلمسة من الفخامة.">
-<title>VÉRAN PARFUMS | عطور بتوقيعك</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
-:root{--cream:#f6f1e6;--cream2:#eee5d3;--gold:#b69a55;--gold2:#d2bc7b;--ink:#171713;--muted:#777064;--white:#fffdf8;--line:rgba(151,123,62,.25);--shadow:0 18px 55px rgba(58,45,20,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',sans-serif}button,input{font:inherit}a{color:inherit;text-decoration:none}.topline{height:4px;background:linear-gradient(90deg,#8f7132,var(--gold2),#8f7132)}
-header{position:sticky;top:0;z-index:20;background:rgba(246,241,230,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px}.brand img{width:46px;height:54px;object-fit:cover;object-position:center 36%;border:1px solid var(--line);border-radius:3px}.brandname{font:600 25px 'Cormorant Garamond',serif;letter-spacing:4px;direction:ltr}.brandname small{display:block;font:600 9px 'Cormorant Garamond',serif;letter-spacing:5px;text-align:center;margin-top:-3px}.links{display:flex;gap:28px;color:#514b3f;font-size:13px}.links a:hover{color:var(--gold)}.nav-actions{display:flex;align-items:center;gap:10px}.iconbtn{border:1px solid var(--line);background:transparent;border-radius:50%;width:39px;height:39px;cursor:pointer;position:relative}.count{position:absolute;top:-5px;left:-4px;background:var(--gold);color:white;border-radius:50%;font:11px Arial;width:17px;height:17px;display:grid;place-items:center}
-.hero{max-width:1180px;margin:0 auto;padding:66px 24px 74px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:54px;min-height:590px}.eyebrow{color:#9b8145;letter-spacing:3px;font:600 12px 'Cormorant Garamond',serif;direction:ltr;text-transform:uppercase}.hero h1{font:500 clamp(42px,6vw,76px)/1.12 'Amiri',serif;margin:20px 0 16px;max-width:620px}.hero h1 span{color:#a88b4b}.hero p{color:var(--muted);line-height:2.1;max-width:480px;font-size:15px}.hero-buttons{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{border:1px solid var(--gold);padding:13px 25px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.25s;font-weight:700;font-size:13px}.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--cream)}.btn.primary:hover{background:#383326}.btn.secondary{color:var(--ink);background:transparent}.btn.secondary:hover{background:var(--cream2)}.hero-visual{position:relative;min-height:440px;display:grid;place-items:center}.halo{position:absolute;width:min(390px,90%);aspect-ratio:1;border:1px solid var(--gold2);border-radius:50%;box-shadow:0 0 0 17px rgba(182,154,85,.05),0 0 0 38px rgba(182,154,85,.035)}.hero-visual img{position:relative;width:min(310px,78%);height:410px;object-fit:cover;object-position:center 48%;border:10px solid var(--white);box-shadow:var(--shadow);transform:rotate(-3deg)}.seal{position:absolute;bottom:28px;right:7%;background:var(--white);border:1px solid var(--gold2);padding:13px 19px;font:600 12px 'Cormorant Garamond',serif;letter-spacing:2px;direction:ltr}
-.section{padding:72px 24px}.section-inner{max-width:1180px;margin:auto}.section-head{text-align:center;margin-bottom:35px}.section-head .eyebrow{font-size:11px}.section-head h2{font:500 42px 'Amiri',serif;margin:8px 0}.section-head p{color:var(--muted);font-size:13px;margin:0}.products-section{background:#f0e9da}.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:24px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:transparent;border:1px solid var(--line);padding:8px 17px;border-radius:30px;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}.search{background:var(--white);border:1px solid var(--line);padding:10px 14px;min-width:220px;outline:none;font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{background:var(--white);border:1px solid rgba(182,154,85,.2);padding:13px;transition:.3s}.product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.product-image{height:290px;background:#eee7d9;display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer}.product-image img{width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:.4s}.product:hover .product-image img{transform:scale(1.035)}.tag{position:absolute;top:12px;right:12px;background:var(--cream);color:#8d743d;padding:5px 10px;font-size:10px}.product-info{padding:17px 7px 8px}.product-info h3{font:600 25px 'Cormorant Garamond',serif;direction:ltr;text-align:right;margin:0 0 5px;cursor:pointer}.product-info p{font-size:12px;color:var(--muted);margin:0 0 15px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{font-weight:700;color:#8f743d;font-size:14px}.add{border:1px solid var(--gold);background:transparent;padding:8px 13px;font-size:11px;cursor:pointer}.add:hover{background:var(--ink);color:white;border-color:var(--ink)}
-.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.story-art{min-height:340px;background:var(--cream2);border:1px solid var(--line);display:grid;place-items:center;padding:30px;position:relative}.story-art:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold2)}.story-art img{width:180px;height:240px;object-fit:cover;position:relative;box-shadow:var(--shadow)}.story-copy h2{font:500 42px 'Amiri',serif;margin:10px 0}.story-copy p{color:var(--muted);font-size:14px;line-height:2.2}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.feature{border-top:1px solid var(--gold2);padding-top:13px}.feature b{display:block;font:600 19px 'Cormorant Garamond',serif;direction:ltr}.feature span{font-size:11px;color:var(--muted)}
-footer{background:#1b1a16;color:var(--cream);padding:48px 24px 22px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-brand{font:600 30px 'Cormorant Garamond',serif;letter-spacing:4px;direction:ltr}.footer-brand span{display:block;font-size:10px;letter-spacing:5px}.footer-note{color:#bdb5a3;font-size:12px;line-height:2;max-width:330px}.footer-links{display:flex;gap:20px;font-size:12px;color:#d6cdbb}.copyright{max-width:1180px;margin:30px auto 0;border-top:1px solid #454137;padding-top:17px;color:#9c9587;font-size:10px;text-align:center}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;display:none}.overlay.show{display:block}.cart{position:fixed;top:0;left:0;height:100%;width:min(420px,100%);background:var(--white);z-index:50;transform:translateX(-105%);transition:.3s;padding:24px;display:flex;flex-direction:column}.cart.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.cart-head h3{font:500 28px 'Amiri',serif;margin:0}.close{border:0;background:none;font-size:25px;cursor:pointer}.cart-items{flex:1;overflow:auto;padding:15px 0}.cart-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.cart-row small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:none;width:25px;height:25px;cursor:pointer}.cart-total{border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;font-weight:700}.checkout{margin-top:15px;width:100%}.empty{text-align:center;color:var(--muted);padding:55px 0;font-size:13px}
-.pmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.pmodal-overlay.show{display:flex}.pmodal{background:var(--white);border:1px solid var(--gold2);max-width:720px;width:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:var(--shadow);max-height:90vh;overflow:auto}.pmodal-close{position:absolute;top:10px;left:12px;border:0;background:var(--cream);width:34px;height:34px;border-radius:50%;font-size:22px;cursor:pointer;z-index:2}.pmodal-img{background:#eee7d9;min-height:280px}.pmodal-img img{width:100%;height:100%;object-fit:cover;display:block}.pmodal-body{padding:24px;display:flex;flex-direction:column;gap:12px}.pmodal-body h3{font:600 30px 'Cormorant Garamond',serif;margin:0;direction:ltr;text-align:right}.pmodal-body p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}.pmodal-price{font-size:20px;font-weight:800;color:#8f743d}.size-label{font-size:12px;font-weight:700;margin-top:4px}.sizes{display:flex;gap:8px;flex-wrap:wrap}.size-btn{border:1px solid var(--line);background:transparent;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.size-btn.active,.size-btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-@media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;gap:20px;padding-top:45px;text-align:center}.hero p{margin:auto}.hero-buttons{justify-content:center}.hero-visual{min-height:360px}.hero-visual img{height:330px;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:30px}.story-art{min-height:290px}.features{gap:10px}}
-@media(max-width:650px){.pmodal{grid-template-columns:1fr}.pmodal-img{height:240px}}
-@media(max-width:520px){.nav{padding:11px 15px}.brand img{width:38px;height:44px}.brandname{font-size:21px}.hero{padding:42px 18px 50px;min-height:auto}.hero h1{font-size:46px}.hero-visual{min-height:315px}.hero-visual img{height:290px;width:218px}.section{padding:55px 15px}.section-head h2,.story-copy h2{font-size:35px}.grid{grid-template-columns:1fr 1fr;gap:10px}.product{padding:8px}.product-image{height:205px}.product-info{padding:12px 3px 5px}.product-info h3{font-size:21px}.product-info p{font-size:10px;min-height:35px}.product-bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.search{width:100%}.toolbar{align-items:stretch}.features{grid-template-columns:1fr}.feature{padding:10px 0}.footer-inner{flex-direction:column}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VÉRAN PARFUMS | عطور فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg: #f6f1e6;
+      --bg-soft: #eee5d3;
+      --card: #fffdf9;
+      --ink: #171713;
+      --muted: #6c665a;
+      --gold: #b69a55;
+      --gold-dark: #977d3f;
+      --border: #e2d8c3;
+      --radius: 18px;
+      --shadow: 0 12px 35px rgba(23, 23, 19, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* Top Bar */
+    .announcement {
+      background: var(--ink);
+      color: #f6f1e6;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 14px;
+      letter-spacing: 0.2px;
+    }
+    .announcement span { color: var(--gold); font-weight: 700; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 241, 230, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .brand-text small {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold-dark);
+      display: block;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .cart-btn {
+      position: relative;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-badge {
+      background: var(--gold);
+      color: var(--ink);
+      border-radius: 999px;
+      min-width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: auto;
+      padding: 34px 18px 28px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: var(--gold-dark); }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 480px;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .hero-media {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+    .hero-tag {
+      position: absolute;
+      bottom: 26px;
+      right: 26px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 1180px;
+      margin: 0 auto 32px;
+      padding: 0 18px;
+    }
+    .trust-grid {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .trust-item strong { display: block; font-size: 13px; }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+
+    /* Sections */
+    .section {
+      max-width: 1180px;
+      margin: auto;
+      padding: 34px 18px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); font-size: 14px; }
+
+    /* Notes Filter Bar */
+    .notes-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .note-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .note-chip:hover { border-color: var(--gold); }
+    .note-chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card-img {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--ink);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-cat { font-size: 11px; color: var(--gold-dark); font-weight: 700; }
+    .card-title { font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .card-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .card-notes span {
+      font-size: 11px;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid #f0e8d8;
+    }
+    .price { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .price small { font-size: 11px; color: var(--muted); font-weight: 500; display: block; }
+    .add-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--gold-dark); }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+    }
+    .about img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+    .about h2 { font-size: 30px; margin-bottom: 10px; font-weight: 800; }
+    .about p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .pillar {
+      border-top: 2px solid var(--gold);
+      padding-top: 8px;
+    }
+    .pillar strong { display: block; font-size: 13px; }
+    .pillar span { font-size: 12px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: #e8e0cf;
+      margin-top: 40px;
+      padding: 36px 18px 24px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .copy {
+      max-width: 1180px;
+      margin: 16px auto 0;
+      text-align: center;
+      font-size: 12px;
+      color: #9e9686;
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 23, 19, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 22px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      padding: 20px;
+      position: relative;
+    }
+    .close-x {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: var(--bg-soft);
+    }
+    .sizes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .size-opt {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .size-opt strong { display: block; font-size: 14px; }
+    .size-opt span { font-size: 12px; color: var(--muted); }
+    .size-opt.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .size-opt.active span { color: var(--gold); }
+
+    /* Cart / Checkout Form */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item strong { display: block; font-size: 14px; }
+    .cart-item small { color: var(--muted); font-size: 12px; }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-ctrl button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .loc-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--gold-dark);
+      background: #faf5e8;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .total-box {
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      margin: 14px 0;
+    }
+    .wa-submit {
+      width: 100%;
+      background: #1f8f4e;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wa-submit:hover { background: #197740; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 40;
+      background: #1f8f4e;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .about { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .card-title { font-size: 15px; }
+      .card-body { padding: 11px; }
+      .card-foot { flex-direction: column; align-items: stretch; }
+      .add-btn { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-<div class="topline"></div>
-<header><nav class="nav">
-<a class="brand" href="#home"><img src="logo.jpg" alt="Véran emblem"><span class="brandname">VÉRAN<small>PARFUMS</small></span></a>
-<div class="links"><a href="#home">الرئيسية</a><a href="#products">العطور</a><a href="#story">عن VÉRAN</a><a href="#contact">تواصل معنا</a></div>
-<div class="nav-actions"><button class="iconbtn" id="cartOpen" aria-label="سلة المشتريات">♧<span class="count" id="cartCount">0</span></button></div>
-</nav></header>
-<main>
-<section class="hero" id="home">
-<div><div class="eyebrow">THE ART OF PERSONAL SCENT</div><h1>كل عطر يحكي <span>حكاية.</span></h1><p>اكتشف عالم VÉRAN PARFUMS؛ عطور صُممت لتترك انطباعًا أنيقًا، وتمنح كل لحظة طابعًا لا يُنسى.</p><div class="hero-buttons"><a class="btn primary" href="#products">اكتشف العطور <span>←</span></a><a class="btn secondary" href="#story">حكاية VÉRAN</a></div></div>
-<div class="hero-visual"><div class="halo"></div><img src="hero.jpg" alt="Véran Parfums perfume bottle"><div class="seal">EXTRAIT DE PARFUM</div></div>
-</section>
-<section class="section products-section" id="products"><div class="section-inner">
-<div class="section-head"><div class="eyebrow">THE COLLECTION</div><h2>اختار عطرك</h2><p>مجموعة عطور VÉRAN — اختار الرائحة اللي تعبّر عنك.</p></div>
-<div class="toolbar"><div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="men">رجالي</button><button class="filter" data-filter="women">حريمي</button><button class="filter" data-filter="unisex">يونيسكس</button></div><input class="search" id="search" placeholder="ابحث عن عطر..." aria-label="ابحث عن عطر"></div>
-<div class="grid" id="productGrid"></div>
-</div></section>
-<section class="section" id="story"><div class="section-inner story">
-<div class="story-art"><img src="hero.jpg" alt="Véran perfume"></div>
-<div class="story-copy"><div class="eyebrow">OUR PHILOSOPHY</div><h2>الفخامة في أبسط تفاصيلها.</h2><p>في VÉRAN PARFUMS نؤمن أن العطر أكثر من مجرد رائحة؛ إنه لمسة شخصية وذكرى تفضل معاك. لذلك بنهتم بالتفاصيل من اختيار العطر لحد شكل العبوة وتجربة وصوله ليك.</p><div class="features"><div class="feature"><b>01 / ELEGANCE</b><span>أناقة في كل تفصيلة</span></div><div class="feature"><b>02 / CHARACTER</b><span>روائح لها شخصية</span></div><div class="feature"><b>03 / DETAIL</b><span>اهتمام بالتفاصيل</span></div></div></div>
-</div></section>
-</main>
-<footer id="contact"><div class="footer-inner"><div><div class="footer-brand">VÉRAN<span>PARFUMS</span></div></div><p class="footer-note">عطور بتوقيع مختلف. تابعنا أو تواصل معنا لطلب عطرك المفضل والاستفسار عن المجموعة المتاحة.</p><div class="footer-links"><a href="#products">العطور</a><a href="#story">عنّا</a><a id="contactLink" href="#">واتساب</a></div></div><div class="copyright">© 2026 VÉRAN PARFUMS — ALL RIGHTS RESERVED</div></footer>
-<div class="overlay" id="overlay"></div>
-<aside class="cart" id="cart"><div class="cart-head"><h3>سلة مشترياتك</h3><button class="close" id="cartClose">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>الإجمالي</span><span id="total">0 ج.م</span></div><button class="btn primary checkout" id="checkout">اطلب عبر واتساب</button></aside>
-<div class="pmodal-overlay" id="productModal" onclick="if(event.target===this)closeProductModal()">
-  <div class="pmodal">
-    <button class="pmodal-close" onclick="closeProductModal()" aria-label="إغلاق">×</button>
-    <div class="pmodal-img"><img id="pmImg" src="" alt=""></div>
-    <div class="pmodal-body">
-      <div class="eyebrow" id="pmTag">VÉRAN</div>
-      <h3 id="pmName"></h3>
-      <p id="pmDesc"></p>
-      <div class="size-label">اختار الحجم:</div>
-      <div class="sizes" id="pmSizes"></div>
-      <div class="pmodal-price" id="pmPrice"></div>
-      <button class="btn primary" id="pmAddBtn" style="width:100%;margin-top:auto">أضف للسلة +</button>
+
+  <div class="announcement">
+    <span>VÉRAN PARFUMS</span> — تركيز عالي وثبات يدوم • توصيل لجميع المحافظات
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">
+        <img src="logo.jpg" alt="VÉRAN PARFUMS" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <strong>VÉRAN</strong>
+          <small>PARFUMS</small>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#bestsellers">الأكثر طلباً</a>
+        <a href="#collection">العطور</a>
+        <a href="#about">عن VÉRAN</a>
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        السلة والطلب
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">The Art of Personal Scent</span>
+      <h1>كل عطر يحكي <span>حكاية.</span></h1>
+      <p>اكتشف عالم VÉRAN PARFUMS — عطور صُممت بتركيز عالي لتترك انطباعاً أنيقاً وتمنح كل لحظة طابعاً لا يُنسى.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn btn-primary">تسوّق العطور ←</a>
+        <a href="#notes" class="btn btn-outline">اختر بالنوتات العطرية</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="hero.jpg" alt="Véran Parfums Bottle">
+      <span class="hero-tag">EXTRAIT DE PARFUM</span>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-grid">
+      <div class="trust-item"><strong>تركيز عالي</strong><span>ثبات وفوحان يدوم طويلاً</span></div>
+      <div class="trust-item"><strong>أحجام متعددة</strong><span>30ml • 50ml • 100ml</span></div>
+      <div class="trust-item"><strong>شحن لجميع المحافظات</strong><span>تغليف آمن وفاخر</span></div>
+      <div class="trust-item"><strong>طلب سهل وسريع</strong><span>تأكيد فوري عبر واتساب</span></div>
     </div>
   </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script>
-const WHATSAPP_NUMBER = window.VERAN_CONFIG?.whatsappNumber || "201000000000";
-const SUPABASE_URL = window.VERAN_CONFIG?.supabaseUrl || "";
-const SUPABASE_ANON_KEY = window.VERAN_CONFIG?.supabaseAnonKey || "";
-const db = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-const fallbackImage = "hero.jpg";
 
-let products = [];
-let cartItems = [];
-let selectedProduct = null;
-let selectedSize = null;
+  <section class="section" id="notes">
+    <div class="section-head">
+      <span class="eyebrow">Shop By Notes</span>
+      <h2>اختر عطرك حسب النوتات</h2>
+      <p>اضغط على الرائحة التي تفضلها ليظهر لك العطور المناسبة فوراً</p>
+    </div>
+    <div class="notes-wrap" id="notesFilter"></div>
+  </section>
 
-const money = n => n ? new Intl.NumberFormat('ar-EG').format(n) + " ج.م" : "السعر عند الطلب";
-function safeText(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  <section class="section" id="bestsellers" style="display:none;">
+    <div class="section-head">
+      <span class="eyebrow">Most Requested</span>
+      <h2>الأكثر طلباً</h2>
+      <p>اختيارات عملائنا المفضلة</p>
+    </div>
+    <div class="grid" id="bestsellersGrid"></div>
+  </section>
 
-function getProductSizes(p) {
-  const list = [];
-  if (Number(p.price_30) > 0) list.push({ label: '30 مل', price: Number(p.price_30) });
-  if (Number(p.price_50) > 0) list.push({ label: '50 مل', price: Number(p.price_50) });
-  if (Number(p.price_100) > 0) list.push({ label: '100 مل', price: Number(p.price_100) });
-  if (!list.length && Number(p.price) > 0) list.push({ label: '50 مل', price: Number(p.price) });
-  return list;
-}
+  <section class="section" id="collection">
+    <div class="section-head">
+      <span class="eyebrow">The Collection</span>
+      <h2>المجموعة الكاملة</h2>
+      <p>ابحث عن عطرك أو تصفح حسب التصنيف</p>
+    </div>
 
-function renderProducts() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const active = document.querySelector('.filter.active').dataset.filter;
-  const list = products.filter(p =>
-    (active === 'all' || p.category === active) &&
-    (p.name.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q))
-  );
-  document.getElementById('productGrid').innerHTML = list.map(p => `
-    <article class="product">
-      <div class="product-image" onclick="openProductModal('${safeText(p.id)}')">
-        <span class="tag">${safeText(p.tag || 'VÉRAN')}</span>
-        <img src="${safeText(p.image || fallbackImage)}" alt="${safeText(p.name)}">
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث باسم العطر أو النوتات..." oninput="renderProducts()">
       </div>
-      <div class="product-info">
-        <h3 onclick="openProductModal('${safeText(p.id)}')">${safeText(p.name)}</h3>
-        <p>${safeText(p.desc || '')}</p>
-        <div class="product-bottom">
-          <span class="price">${money(Number(p.price) || 0)}</span>
-          <button class="add" onclick="openProductModal('${safeText(p.id)}')">اختر الحجم +</button>
+      <div class="cats" id="catFilters">
+        <button class="cat-btn active" data-cat="all">الكل</button>
+        <button class="cat-btn" data-cat="men">رجالي</button>
+        <button class="cat-btn" data-cat="women">حريمي</button>
+        <button class="cat-btn" data-cat="unisex">يونيسكس</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productsGrid">
+      <div class="empty">جاري تحميل العطور...</div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about">
+      <img src="hero.jpg" alt="VÉRAN Philosophy">
+      <div>
+        <span class="eyebrow">Our Philosophy</span>
+        <h2>الفخامة في أبسط تفاصيلها.</h2>
+        <p>في VÉRAN PARFUMS نؤمن أن العطر أكثر من مجرد رائحة؛ إنه لمسة شخصية وذكرى تبقى معك. لذلك نهتم بكل تفصيلة من اختيار الزيوت العطرية لحد شكل العبوة وتجربة وصوله ليك.</p>
+        <div class="pillars">
+          <div class="pillar"><strong>01 / أناقة</strong><span>تصميم يليق بك</span></div>
+          <div class="pillar"><strong>02 / شخصية</strong><span>روائح مميزة</span></div>
+          <div class="pillar"><strong>03 / ثبات</strong><span>تركيز يدوم</span></div>
         </div>
       </div>
-    </article>
-  `).join('') || '<p>لسه مفيش منتجات متاحة.</p>';
-}
+    </div>
+  </section>
 
-async function loadProducts() {
-  if (!db) { renderProducts(); return; }
-  try {
-    const { data, error } = await db.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
-    if (error) throw error;
-    products = (data || []).map(p => ({ ...p, image: p.image_url || fallbackImage, desc: p.description || '' }));
-    renderProducts();
-  } catch (e) {
-    console.error(e);
-    renderProducts();
-  }
-}
-
-function openProductModal(id) {
-  const p = products.find(x => String(x.id) === String(id));
-  if (!p) return;
-  const available = getProductSizes(p);
-  selectedProduct = p;
-  selectedSize = available[0] || { label: '50 مل', price: Number(p.price) || 0 };
-  document.getElementById('pmImg').src = p.image || fallbackImage;
-  document.getElementById('pmTag').textContent = p.tag || 'VÉRAN';
-  document.getElementById('pmName').textContent = p.name;
-  document.getElementById('pmDesc').textContent = p.desc || 'عطر مميز من VÉRAN PARFUMS.';
-  renderSizeButtons();
-  document.getElementById('productModal').classList.add('show');
-}
-
-function closeProductModal() {
-  document.getElementById('productModal').classList.remove('show');
-}
-
-function renderSizeButtons() {
-  const available = getProductSizes(selectedProduct);
-  document.getElementById('pmSizes').innerHTML = available.map((s, idx) => `
-    <button type="button" class="size-btn ${s.label === selectedSize.label ? 'active' : ''}" onclick="selectSize(${idx})">${s.label}</button>
-  `).join('');
-  document.getElementById('pmPrice').textContent = money(selectedSize.price);
-}
-
-function selectSize(idx) {
-  const available = getProductSizes(selectedProduct);
-  selectedSize = available[idx];
-  renderSizeButtons();
-}
-
-document.getElementById('pmAddBtn').onclick = () => {
-  if (!selectedProduct || !selectedSize) return;
-  addToCart(selectedProduct.id, selectedSize.label, selectedSize.price);
-  closeProductModal();
-};
-
-document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
-  document.querySelector('.filter.active').classList.remove('active');
-  b.classList.add('active');
-  renderProducts();
-}));
-document.getElementById('search').addEventListener('input', renderProducts);
-
-function addToCart(id, sizeLabel, finalPrice) {
-  const p = products.find(x => String(x.id) === String(id));
-  if (!p) return;
-  const cartKey = `${p.id}_${sizeLabel}`;
-  const found = cartItems.find(x => x.cartKey === cartKey);
-  if (found) found.qty++;
-  else cartItems.push({ ...p, cartKey, size: sizeLabel, price: finalPrice, qty: 1 });
-  renderCart();
-  openCart();
-}
-
-function renderCart() {
-  document.getElementById('cartCount').textContent = cartItems.reduce((s, p) => s + p.qty, 0);
-  document.getElementById('cartItems').innerHTML = cartItems.length
-    ? cartItems.map(p => `
-      <div class="cart-row">
-        <div>
-          <b>${safeText(p.name)} (${safeText(p.size || '50 مل')})</b>
-          <small>${money(Number(p.price) || 0)}</small>
-        </div>
-        <div class="qty">
-          <button onclick="changeQty('${safeText(p.cartKey)}',-1)">−</button>
-          <span>${p.qty}</span>
-          <button onclick="changeQty('${safeText(p.cartKey)}',1)">+</button>
-        </div>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong class="serif" style="font-size:26px; letter-spacing:3px; color:#fff;">VÉRAN</strong>
+        <div style="font-size:10px; letter-spacing:4px; color:var(--gold);">PARFUMS</div>
       </div>
-    `).join('')
-    : '<div class="empty">سلتك لسه فاضية، اختار عطرك المفضل.</div>';
-  document.getElementById('total').textContent = money(cartItems.reduce((s, p) => s + (Number(p.price) || 0) * p.qty, 0));
-}
+      <div style="font-size:13px; color:#cfc6b3;">عطور بتوقيع مختلف — تواصل معنا لطلب عطرك المفضل.</div>
+      <a id="footerWa" href="#" target="_blank" class="btn" style="border-color:var(--gold); color:var(--gold);">تواصل عبر واتساب</a>
+    </div>
+    <div class="copy">VÉRAN PARFUMS — ALL RIGHTS RESERVED 2026 ©</div>
+  </footer>
 
-function changeQty(cartKey, d) {
-  const p = cartItems.find(x => x.cartKey === cartKey);
-  if (!p) return;
-  p.qty += d;
-  if (p.qty <= 0) cartItems = cartItems.filter(x => x.cartKey !== cartKey);
-  renderCart();
-}
+  <a id="floatWa" href="#" target="_blank" class="wa-float">تواصل واتساب</a>
 
-function openCart() { document.getElementById('cart').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
-function closeCart() { document.getElementById('cart').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
-document.getElementById('cartOpen').onclick = openCart;
-document.getElementById('cartClose').onclick = closeCart;
-document.getElementById('overlay').onclick = closeCart;
+  <!-- Product Modal -->
+  <div class="overlay" id="productModal">
+    <div class="modal">
+      <button class="close-x" onclick="closeModal('productModal')">×</button>
+      <img id="mImg" class="modal-img" src="" alt="">
+      <div class="card-cat" id="mCat"></div>
+      <h3 id="mTitle" style="font-size:22px; font-weight:800; margin-bottom:6px;"></h3>
+      <div class="card-notes" id="mNotes" style="margin-bottom:10px;"></div>
+      <p id="mDesc" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></p>
+      <label style="font-size:13px; font-weight:700;">اختر الحجم:</label>
+      <div class="sizes" id="mSizes"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="addSelectedToCart()">أضف إلى السلة</button>
+    </div>
+  </div>
 
-document.getElementById('checkout').onclick = () => {
-  if (!cartItems.length) { alert('السلة فاضية!'); return; }
-  if (!/^20\d{10,11}$/.test(WHATSAPP_NUMBER) || WHATSAPP_NUMBER === '201000000000') {
-    alert('أضف رقم واتساب الصحيح في ملف config.js أولاً.');
-    return;
-  }
-  const lines = cartItems.map(p => `• ${p.name} (${p.size || '50 مل'}) × ${p.qty} — ${money(Number(p.price) || 0)}`).join('\n');
-  const total = cartItems.reduce((s, p) => s + (Number(p.price) || 0) * p.qty, 0);
-  const msg = `مرحباً VÉRAN PARFUMS، عايز أطلب:\n${lines}\nالإجمالي: ${money(total)}\nالاسم:\nالعنوان:`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-};
+  <!-- Cart & Checkout Modal -->
+  <div class="overlay" id="cartModal">
+    <div class="modal">
+      <button class="close-x" onclick="closeModal('cartModal')">×</button>
+      <h3 style="font-size:20px; font-weight:800; margin-bottom:14px;">سلة المشتريات وإتمام الطلب</h3>
+      <div id="cartItems"></div>
 
-document.getElementById('contactLink').onclick = e => {
-  e.preventDefault();
-  if (!/^20\d{10,11}$/.test(WHATSAPP_NUMBER) || WHATSAPP_NUMBER === '201000000000') {
-    alert('أضف رقم واتساب الخاص بالمتجر في ملف config.js أولاً.');
-    return;
-  }
-  window.open('https://wa.me/' + WHATSAPP_NUMBER, '_blank');
-};
+      <div id="checkoutForm" style="display:none; margin-top:16px;">
+        <h4 style="font-size:15px; font-weight:800; margin-bottom:10px;">بيانات التوصيل</h4>
+        <div class="form-group">
+          <label>الاسم بالكامل *</label>
+          <input type="text" id="custName" placeholder="مثال: محمد إبراهيم">
+        </div>
+        <div class="form-group">
+          <label>رقم الموبايل (واتساب) *</label>
+          <input type="tel" id="custPhone" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>المحافظة *</label>
+          <select id="custGov">
+            <option value="">اختر المحافظة</option>
+            <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+            <option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option>
+            <option>الغربية</option><option>المنوفية</option><option>البحيرة</option>
+            <option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+            <option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option>
+            <option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
+            <option>سوهاج</option><option>قنا</option><option>الأقصر</option>
+            <option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>العنوان بالتفصيل *</label>
+          <textarea id="custAddress" rows="2" placeholder="الشارع، رقم العمارة، الدور، الشقة، علامة مميزة"></textarea>
+        </div>
+        <button type="button" class="loc-btn" id="locBtn" onclick="getLocation()">📍 تحديد موقعي الحالي على الخريطة (اختياري)</button>
+        <div class="form-group">
+          <label>طريقة الدفع المفضلة</label>
+          <select id="custPay">
+            <option>الدفع عند الاستلام</option>
+            <option>فودافون كاش</option>
+            <option>إنستاباي (InstaPay)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <input type="text" id="custNotes" placeholder="ميعاد مناسب للتوصيل أو تغليف هدية...">
+        </div>
+        <div class="total-box">
+          <span>الإجمالي</span>
+          <span id="cartTotal">0 ج.م</span>
+        </div>
+        <button class="wa-submit" onclick="sendOrderToWhatsApp()">إرسال الطلب كاملاً عبر واتساب</button>
+      </div>
+    </div>
+  </div>
 
-renderProducts();
-renderCart();
-loadProducts();
-</script>
+  <script>
+    const cfg = window.CONFIG || window.APP_CONFIG || {};
+    const SUPABASE_URL = cfg.SUPABASE_URL || window.SUPABASE_URL || '';
+    const SUPABASE_KEY = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || '';
+    const RAW_WA = String(cfg.WHATSAPP_NUMBER || window.WHATSAPP_NUMBER || '201095949299').replace(/\D/g, '');
+    const WA_NUMBER = RAW_WA.startsWith('0') ? '2' + RAW_WA : RAW_WA;
+
+    const waBase = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن عطور VÉRAN PARFUMS')}`;
+    document.getElementById('floatWa').href = waBase;
+    document.getElementById('footerWa').href = waBase;
+
+    const sb = (SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    const QUICK_NOTES = ['الكل', 'عود', 'عنبر', 'فانيليا', 'مسك', 'توباكو', 'أخشاب', 'زهور', 'حمضيات', 'سويت'];
+    let allProducts = [];
+    let selectedCat = 'all';
+    let selectedNote = 'الكل';
+    let currentProduct = null;
+    let currentSize = null;
+    let cart = JSON.parse(localStorage.getItem('veran_cart') || '[]');
+    let gpsLink = '';
+
+    function normalizeCat(c) {
+      const s = String(c || '').toLowerCase();
+      if (s.includes('رجالي') || s === 'men' || s === 'male') return { key: 'men', label: 'رجالي' };
+      if (s.includes('حريمي') || s.includes('نسائي') || s === 'women' || s === 'female') return { key: 'women', label: 'حريمي' };
+      return { key: 'unisex', label: 'يونيسكس' };
+    }
+
+    function getSizes(p) {
+      const list = [];
+      if (Number(p.price_30) > 0) list.push({ label: '30ml', price: Number(p.price_30) });
+      if (Number(p.price_50) > 0) list.push({ label: '50ml', price: Number(p.price_50) });
+      if (Number(p.price_100) > 0) list.push({ label: '100ml', price: Number(p.price_100) });
+      if (!list.length && Number(p.price) > 0) list.push({ label: '50ml', price: Number(p.price) });
+      return list;
+    }
+
+    function parseNotes(str) {
+      return String(str || '').split(/[,،-]/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderNotesBar() {
+      const el = document.getElementById('notesFilter');
+      el.innerHTML = QUICK_NOTES.map(n => `
+        <button class="note-chip ${selectedNote === n ? 'active' : ''}" onclick="pickNote('${n}')">${n}</button>
+      `).join('');
+    }
+
+    function pickNote(n) {
+      selectedNote = n;
+      renderNotesBar();
+      renderProducts();
+      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function productCardHTML(p) {
+      const sizes = getSizes(p);
+      const minPrice = sizes.length ? Math.min(...sizes.map(s => s.price)) : 0;
+      const cat = normalizeCat(p.category);
+      const notes = parseNotes(p.notes).slice(0, 3);
+      return `
+        <div class="card">
+          <div class="card-img">
+            <img src="${p.image_url || 'hero.jpg'}" alt="${p.name}" onerror="this.src='hero.jpg'">
+            ${p.is_bestseller ? '<span class="badge">الأكثر طلباً</span>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${cat.label}</div>
+            <div class="card-title">${p.name}</div>
+            ${notes.length ? `<div class="card-notes">${notes.map(n => `<span>${n}</span>`).join('')}</div>` : ''}
+            <div class="card-foot">
+              <div class="price">
+                <small>يبدأ من</small>
+                ${minPrice ? minPrice + ' ج.م' : 'حسب الطلب'}
+              </div>
+              <button class="add-btn" onclick="openProduct('${p.id}')">اختر الحجم +</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = allProducts.filter(p => {
+        const cat = normalizeCat(p.category).key;
+        const matchCat = selectedCat === 'all' || cat === selectedCat;
+        const text = `${p.name || ''} ${p.notes || ''} ${p.description || ''}`.toLowerCase();
+        const matchNote = selectedNote === 'الكل' || text.includes(selectedNote.toLowerCase());
+        const matchSearch = !q || text.includes(q);
+        return matchCat && matchNote && matchSearch;
+      });
+
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = filtered.length
+        ? filtered.map(productCardHTML).join('')
+        : '<div class="empty">لا توجد عطور مطابقة لبحثك حالياً.</div>';
+    }
+
+    function renderBestsellers() {
+      const best = allProducts.filter(p => p.is_bestseller);
+      const sec = document.getElementById('bestsellers');
+      if (best.length) {
+        sec.style.display = 'block';
+        document.getElementById('bestsellersGrid').innerHTML = best.map(productCardHTML).join('');
+      } else {
+        sec.style.display = 'none';
+      }
+    }
+
+    function openProduct(id) {
+      const p = allProducts.find(x => String(x.id) === String(id));
+      if (!p) return;
+      currentProduct = p;
+      const sizes = getSizes(p);
+      currentSize = sizes[0] || { label: '50ml', price: 0 };
+
+      document.getElementById('mImg').src = p.image_url || 'hero.jpg';
+      document.getElementById('mCat').textContent = normalizeCat(p.category).label;
+      document.getElementById('mTitle').textContent = p.name;
+      document.getElementById('mDesc').textContent = p.description || '';
+      const notes = parseNotes(p.notes);
+      document.getElementById('mNotes').innerHTML = notes.map(n => `<span>${n}</span>`).join('');
+
+      document.getElementById('mSizes').innerHTML = sizes.map((s, i) => `
+        <button class="size-opt ${i === 0 ? 'active' : ''}" onclick="selectSize(this, '${s.label}', ${s.price})">
+          <strong>${s.label}</strong>
+          <span>${s.price} ج.م</span>
+        </button>
+      `).join('');
+
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function selectSize(btn, label, price) {
+      document.querySelectorAll('.size-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSize = { label, price };
+    }
+
+    function addSelectedToCart() {
+      if (!currentProduct || !currentSize) return;
+      const key = `${currentProduct.id}_${currentSize.label}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({
+        key,
+        name: currentProduct.name,
+        size: currentSize.label,
+        price: currentSize.price,
+        qty: 1
+      });
+      saveCart();
+      closeModal('productModal');
+      openCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('veran_cart', JSON.stringify(cart));
+      const count = cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    function changeQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      const form = document.getElementById('checkoutForm');
+      if (!cart.length) {
+        box.innerHTML = '<div class="empty">السلة فارغة حالياً — اختر عطرك المفضل أولاً.</div>';
+        form.style.display = 'none';
+        return;
+      }
+      box.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name} (${i.size})</strong>
+            <small>${i.price} ج.م × ${i.qty} = ${i.price * i.qty} ج.م</small>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty('${i.key}', -1)">-</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty('${i.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      const total = cart.reduce((a, b) => a + (b.price * b.qty), 0);
+      document.getElementById('cartTotal').textContent = total + ' ج.م';
+      form.style.display = 'block';
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function getLocation() {
+      const btn = document.getElementById('locBtn');
+      if (!navigator.geolocation) {
+        alert('المتصفح لا يدعم تحديد الموقع.');
+        return;
+      }
+      btn.textContent = 'جاري تحديد الموقع...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        gpsLink = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+        btn.textContent = '✅ تم حفظ موقعك على الخريطة';
+      }, () => {
+        btn.textContent = '📍 تعذّر تحديد الموقع (يمكنك كتابة العنوان فقط)';
+      });
+    }
+
+    function sendOrderToWhatsApp() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const gov = document.getElementById('custGov').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pay = document.getElementById('custPay').value;
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !phone || !gov || !address) {
+        alert('من فضلك املأ الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل.');
+        return;
+      }
+
+      const itemsText = cart.map((i, idx) =>
+        `${idx + 1}. ${i.name} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج.م`
+      ).join('\n');
+      const total = cart.reduce((a, b) => a + (b.price * b.qty), 0);
+
+      let msg = `طلب جديد من موقع VÉRAN PARFUMS\n\n`;
+      msg += `*المنتجات:*\n${itemsText}\n\n`;
+      msg += `*الإجمالي:* ${total} ج.م\n`;
+      msg += `------------------\n`;
+      msg += `*الاسم:* ${name}\n`;
+      msg += `*الموبايل:* ${phone}\n`;
+      msg += `*المحافظة:* ${gov}\n`;
+      msg += `*العنوان:* ${address}\n`;
+      if (gpsLink) msg += `*الموقع على الخريطة:* ${gpsLink}\n`;
+      msg += `*طريقة الدفع:* ${pay}\n`;
+      if (notes) msg += `*ملاحظات:* ${notes}\n`;
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    async function loadProducts() {
+      if (!sb) {
+        document.getElementById('productsGrid').innerHTML = '<div class="empty">تأكد من إعداد ملف config.js بشكل صحيح.</div>';
+        return;
+      }
+      const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
+      if (error) {
+        document.getElementById('productsGrid').innerHTML = '<div class="empty">حدث خطأ أثناء تحميل العطور.</div>';
+        return;
+      }
+      allProducts = data || [];
+      renderBestsellers();
+      renderProducts();
+    }
+
+    renderNotesBar();
+    saveCart();
+    loadProducts();
+  </script>
 </body>
 </html>

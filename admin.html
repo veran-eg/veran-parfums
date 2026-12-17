@@ -1,17 +1,120 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>إدارة VÉRAN PARFUMS</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"><style>
-:root{--bg:#f6f1e6;--card:#fffdf8;--gold:#b69a55;--ink:#171713;--muted:#777064;--line:#e4dac4}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Cairo,sans-serif;color:var(--ink)}.wrap{max-width:1050px;margin:35px auto;padding:0 18px}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.logo{font:600 27px 'Cormorant Garamond';letter-spacing:4px;direction:ltr}.logo small{display:block;font-size:10px;letter-spacing:5px;text-align:center}.panel{background:var(--card);border:1px solid var(--line);padding:25px;margin-bottom:20px;box-shadow:0 10px 35px #4d3d1710}.hidden{display:none!important}h1,h2{margin:0 0 15px}h1{font-size:25px}h2{font-size:20px}.muted{color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}label{display:block;font-size:12px;margin-bottom:5px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);background:#fffefa;font:inherit;font-size:13px;outline-color:var(--gold)}textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}.btn{border:1px solid var(--gold);background:var(--ink);color:white;padding:11px 18px;cursor:pointer;font:600 13px Cairo}.btn.light{background:transparent;color:var(--ink)}.btn.danger{background:#7c2922;border-color:#7c2922}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.status{font-size:12px;margin-top:12px;color:#80682e}.list{display:grid;gap:10px}.item{display:flex;align-items:center;gap:13px;border:1px solid var(--line);padding:10px}.item img{width:62px;height:68px;object-fit:cover;background:#eee}.iteminfo{flex:1}.iteminfo b{display:block}.iteminfo small{color:var(--muted)}.itemactions{display:flex;gap:6px}.itemactions button{padding:7px 10px;font-size:11px}.toplink{font-size:12px;color:#80682e}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.item{align-items:flex-start}.itemactions{flex-direction:column}}
+:root{--bg:#f6f1e6;--card:#fffdf8;--gold:#b69a55;--ink:#171713;--muted:#777064;--line:#e4dac4}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Cairo,sans-serif;color:var(--ink)}.wrap{max-width:1050px;margin:35px auto;padding:0 18px}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.logo{font:600 27px 'Cormorant Garamond';letter-spacing:4px;direction:ltr}.logo small{display:block;font-size:10px;letter-spacing:5px;text-align:center}.panel{background:var(--card);border:1px solid var(--line);padding:25px;margin-bottom:20px;box-shadow:0 10px 35px #4d3d1710}.hidden{display:none!important}h1,h2{margin:0 0 15px}h1{font-size:25px}h2{font-size:20px}.muted{color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}label{display:block;font-size:12px;margin-bottom:5px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);background:#fffefa;font:inherit;font-size:13px;outline-color:var(--gold)}input:disabled{background:#efeae0;color:#999;cursor:not-allowed}textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}.sizes-box{display:grid;gap:10px;border:1px solid var(--line);background:#faf6ec;padding:12px}.size-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.size-toggle{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;cursor:pointer;white-space:nowrap}.size-toggle input{width:auto;cursor:pointer}.size-row input[type=number]{max-width:160px;padding:8px 10px}.btn{border:1px solid var(--gold);background:var(--ink);color:white;padding:11px 18px;cursor:pointer;font:600 13px Cairo}.btn.light{background:transparent;color:var(--ink)}.btn.danger{background:#7c2922;border-color:#7c2922}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.status{font-size:12px;margin-top:12px;color:#80682e}.list{display:grid;gap:10px}.item{display:flex;align-items:center;gap:13px;border:1px solid var(--line);padding:10px}.item img{width:62px;height:68px;object-fit:cover;background:#eee}.iteminfo{flex:1}.iteminfo b{display:block}.iteminfo small{color:var(--muted);line-height:1.8}.itemactions{display:flex;gap:6px}.itemactions button{padding:7px 10px;font-size:11px}.toplink{font-size:12px;color:#80682e}@media(max-width:600px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.item{align-items:flex-start}.itemactions{flex-direction:column}.size-row input[type=number]{max-width:130px}}
 </style></head><body><main class="wrap"><div class="head"><div class="logo">VÉRAN<small>PARFUMS · ADMIN</small></div><a class="toplink" href="index.html">← العودة للمتجر</a></div>
 <section class="panel" id="loginPanel"><h1>تسجيل دخول الإدارة</h1><p class="muted">الدخول مخصص لصاحب المتجر فقط.</p><div class="formgrid"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div></div><div class="actions"><button class="btn" id="loginBtn">تسجيل الدخول</button></div><div class="status" id="loginStatus"></div></section>
-<section class="hidden" id="dashboard"><div class="panel"><div class="head"><div><h1>إدارة المنتجات</h1><div class="muted">أضف عطورك وعدّل بياناتها أو احذفها.</div></div><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div><form id="productForm"><input type="hidden" id="productId"><div class="formgrid"><div class="field"><label>اسم العطر</label><input id="name" required maxlength="80"></div><div class="field"><label>السعر بالجنيه المصري</label><input id="price" type="number" min="0" step="1" required></div><div class="field"><label>التصنيف</label><select id="category"><option value="men">رجالي</option><option value="women">حريمي</option><option value="unisex">يونيسكس</option></select></div><div class="field"><label>الشارة (مثلاً جديد / الأكثر طلباً)</label><input id="tag" maxlength="30" value="VÉRAN"></div><div class="field full"><label>وصف العطر</label><textarea id="description" maxlength="300"></textarea></div><div class="field full"><label>صورة العطر</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><label><input id="active" type="checkbox" checked style="width:auto"> عرض المنتج في المتجر</label></div></div><div class="actions"><button class="btn" type="submit" id="saveBtn">حفظ المنتج</button><button class="btn light" type="button" id="resetBtn">إلغاء / منتج جديد</button></div><div class="status" id="formStatus"></div></form></div><div class="panel"><h2>المنتجات الحالية</h2><div class="list" id="productList"></div></div></section></main>
+<section class="hidden" id="dashboard"><div class="panel"><div class="head"><div><h1>إدارة المنتجات</h1><div class="muted">أضف عطورك وعدّل بياناتها أو احذفها.</div></div><button class="btn light" id="logoutBtn">تسجيل الخروج</button></div><form id="productForm"><input type="hidden" id="productId"><div class="formgrid"><div class="field"><label>اسم العطر</label><input id="name" required maxlength="80"></div><div class="field"><label>التصنيف</label><select id="category"><option value="men">رجالي</option><option value="women">حريمي</option><option value="unisex">يونيسكس</option></select></div><div class="field full"><label>الأحجام المتاحة وأسعارها (ج.م) — فعّل الحجم اللي عايزه يظهر في المتجر</label><div class="sizes-box"><div class="size-row"><label class="size-toggle"><input type="checkbox" id="enable30"> 30 مل</label><input id="price30" type="number" min="1" step="1" placeholder="سعر 30 مل" disabled></div><div class="size-row"><label class="size-toggle"><input type="checkbox" id="enable50" checked> 50 مل</label><input id="price50" type="number" min="1" step="1" placeholder="سعر 50 مل" required></div><div class="size-row"><label class="size-toggle"><input type="checkbox" id="enable100"> 100 مل</label><input id="price100" type="number" min="1" step="1" placeholder="سعر 100 مل" disabled></div></div></div><div class="field full"><label>الشارة (مثلاً جديد / الأكثر طلباً)</label><input id="tag" maxlength="30" value="VÉRAN"></div><div class="field full"><label>وصف العطر</label><textarea id="description" maxlength="300"></textarea></div><div class="field full"><label>صورة العطر</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><label><input id="active" type="checkbox" checked style="width:auto"> عرض المنتج في المتجر</label></div></div><div class="actions"><button class="btn" type="submit" id="saveBtn">حفظ المنتج</button><button class="btn light" type="button" id="resetBtn">إلغاء / منتج جديد</button></div><div class="status" id="formStatus"></div></form></div><div class="panel"><h2>المنتجات الحالية</h2><div class="list" id="productList"></div></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
 const cfg=window.VERAN_CONFIG||{};const ready=cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR-PROJECT')&&!cfg.supabaseAnonKey.includes('YOUR_');const sb=ready?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;const $=id=>document.getElementById(id);let currentImage='';
 if(!sb){$('loginStatus').textContent='أكمل إعداد ملف config.js ببيانات Supabase أولاً.';$('loginBtn').disabled=true}
+
+// ربط مربعات التفعيل بخانات الأسعار
+function syncSizeInputs(){
+  [30,50,100].forEach(sz=>{
+    const cb=$('enable'+sz), inp=$('price'+sz);
+    inp.disabled=!cb.checked;
+    inp.required=cb.checked;
+    if(!cb.checked) inp.value='';
+  });
+}
+[30,50,100].forEach(sz=>$('enable'+sz).addEventListener('change',syncSizeInputs));
+
+function formatSizes(p){
+  const parts=[];
+  if(Number(p.price_30)>0) parts.push(`30 مل: ${Number(p.price_30).toLocaleString('ar-EG')} ج.م`);
+  if(Number(p.price_50)>0) parts.push(`50 مل: ${Number(p.price_50).toLocaleString('ar-EG')} ج.م`);
+  if(Number(p.price_100)>0) parts.push(`100 مل: ${Number(p.price_100).toLocaleString('ar-EG')} ج.م`);
+  if(!parts.length) parts.push(`${Number(p.price||0).toLocaleString('ar-EG')} ج.م`);
+  return parts.join(' | ');
+}
+
 async function showSession(){if(!sb)return;const {data}=await sb.auth.getSession();if(data.session){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');loadList()}else{$('loginPanel').classList.remove('hidden');$('dashboard').classList.add('hidden')}}
-$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('loginStatus').textContent=error?'تعذر تسجيل الدخول: '+error.message:'تم تسجيل الدخول';if(!error)showSession()};$('logoutBtn').onclick=async()=>{await sb.auth.signOut();showSession()};
-async function loadList(){const {data,error}=await sb.from('products').select('*').order('created_at',{ascending:false});if(error){$('productList').textContent='خطأ في تحميل المنتجات: '+error.message;return}$('productList').innerHTML=(data||[]).map(p=>`<div class="item"><img src="${p.image_url||''}" alt=""><div class="iteminfo"><b>${esc(p.name)}</b><small>${Number(p.price).toLocaleString('ar-EG')} ج.م · ${p.active?'ظاهر':'مخفي'}</small></div><div class="itemactions"><button class="btn light" onclick="editProduct('${p.id}')">تعديل</button><button class="btn danger" onclick="deleteProduct('${p.id}')">حذف</button></div></div>`).join('')||'<p class="muted">لسه مفيش منتجات. أضف أول عطر من النموذج.</p>'}
+$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('loginStatus').textContent=error?'تعذر تسجيل الدخول: '+error.message:'تم تسجيل الدخول';if(!error)showSession()};
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();showSession()};
+
+async function loadList(){
+  const {data,error}=await sb.from('products').select('*').order('created_at',{ascending:false});
+  if(error){$('productList').textContent='خطأ في تحميل المنتجات: '+error.message;return}
+  $('productList').innerHTML=(data||[]).map(p=>`<div class="item"><img src="${p.image_url||''}" alt=""><div class="iteminfo"><b>${esc(p.name)}</b><small>${formatSizes(p)} · ${p.active?'ظاهر':'مخفي'}</small></div><div class="itemactions"><button class="btn light" onclick="editProduct('${p.id}')">تعديل</button><button class="btn danger" onclick="deleteProduct('${p.id}')">حذف</button></div></div>`).join('')||'<p class="muted">لسه مفيش منتجات. أضف أول عطر من النموذج.</p>';
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('productForm').onsubmit=async e=>{e.preventDefault();$('formStatus').textContent='جاري الحفظ...';const id=$('productId').value;let imageUrl=currentImage;const file=$('image').files[0];try{if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('اختار صورة JPG أو PNG أو WEBP');if(file.size>5*1024*1024)throw Error('حجم الصورة لازم يكون أقل من 5 ميجابايت');const ext=file.name.split('.').pop().toLowerCase();const path=`${crypto.randomUUID()}.${ext}`;const {error:upErr}=await sb.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;imageUrl=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl}
-const payload={name:$('name').value.trim(),price:Number($('price').value),category:$('category').value,tag:$('tag').value.trim()||'VÉRAN',description:$('description').value.trim(),image_url:imageUrl,active:$('active').checked};const result=id?await sb.from('products').update(payload).eq('id',id):await sb.from('products').insert(payload);if(result.error)throw result.error;$('formStatus').textContent='تم حفظ المنتج بنجاح.';resetForm();loadList()}catch(err){$('formStatus').textContent='حصل خطأ: '+err.message}};
-window.editProduct=async id=>{const {data,error}=await sb.from('products').select('*').eq('id',id).single();if(error){alert(error.message);return}$('productId').value=data.id;$('name').value=data.name;$('price').value=data.price;$('category').value=data.category;$('tag').value=data.tag||'';$('description').value=data.description||'';$('active').checked=data.active;currentImage=data.image_url||'';$('formStatus').textContent='تعديل المنتج: '+data.name;window.scrollTo({top:0,behavior:'smooth'})};
-window.deleteProduct=async id=>{if(!confirm('متأكد إنك عايز تحذف المنتج؟'))return;const {error}=await sb.from('products').delete().eq('id',id);if(error)alert(error.message);else loadList()};function resetForm(){$('productForm').reset();$('productId').value='';$('active').checked=true;currentImage='';$('formStatus').textContent=''}$('resetBtn').onclick=resetForm;showSession();
+
+$('productForm').onsubmit=async e=>{
+  e.preventDefault();
+  const price_30=$('enable30').checked?Number($('price30').value)||null:null;
+  const price_50=$('enable50').checked?Number($('price50').value)||null:null;
+  const price_100=$('enable100').checked?Number($('price100').value)||null:null;
+  if(!price_30&&!price_50&&!price_100){$('formStatus').textContent='لازم تفعّل حجم واحد على الأقل وتحط سعره.';return}
+  const basePrice=price_50||price_30||price_100||0;
+  $('formStatus').textContent='جاري الحفظ...';
+  const id=$('productId').value;
+  let imageUrl=currentImage;
+  const file=$('image').files[0];
+  try{
+    if(file){
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('اختار صورة JPG أو PNG أو WEBP');
+      if(file.size>5*1024*1024)throw Error('حجم الصورة لازم يكون أقل من 5 ميجابايت');
+      const ext=file.name.split('.').pop().toLowerCase();
+      const path=`${crypto.randomUUID()}.${ext}`;
+      const {error:upErr}=await sb.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});
+      if(upErr)throw upErr;
+      imageUrl=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+    }
+    const payload={
+      name:$('name').value.trim(),
+      price:basePrice,
+      price_30,
+      price_50,
+      price_100,
+      category:$('category').value,
+      tag:$('tag').value.trim()||'VÉRAN',
+      description:$('description').value.trim(),
+      image_url:imageUrl,
+      active:$('active').checked
+    };
+    const result=id?await sb.from('products').update(payload).eq('id',id):await sb.from('products').insert(payload);
+    if(result.error)throw result.error;
+    $('formStatus').textContent='تم حفظ المنتج بنجاح.';
+    resetForm();
+    loadList();
+  }catch(err){$('formStatus').textContent='حصل خطأ: '+err.message}
+};
+
+window.editProduct=async id=>{
+  const {data,error}=await sb.from('products').select('*').eq('id',id).single();
+  if(error){alert(error.message);return}
+  $('productId').value=data.id;
+  $('name').value=data.name;
+  $('category').value=data.category;
+  $('tag').value=data.tag||'';
+  $('description').value=data.description||'';
+  $('active').checked=data.active;
+  currentImage=data.image_url||'';
+  const hasNewSizes=data.price_30||data.price_50||data.price_100;
+  $('enable30').checked=Boolean(Number(data.price_30)>0);
+  $('price30').value=Number(data.price_30)>0?data.price_30:'';
+  $('enable50').checked=hasNewSizes?Boolean(Number(data.price_50)>0):Boolean(Number(data.price)>0);
+  $('price50').value=hasNewSizes?(Number(data.price_50)>0?data.price_50:''):(data.price||'');
+  $('enable100').checked=Boolean(Number(data.price_100)>0);
+  $('price100').value=Number(data.price_100)>0?data.price_100:'';
+  syncSizeInputs();
+  $('formStatus').textContent='تعديل المنتج: '+data.name;
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+window.deleteProduct=async id=>{if(!confirm('متأكد إنك عايز تحذف المنتج؟'))return;const {error}=await sb.from('products').delete().eq('id',id);if(error)alert(error.message);else loadList()};
+
+function resetForm(){
+  $('productForm').reset();
+  $('productId').value='';
+  $('active').checked=true;
+  $('enable30').checked=false;
+  $('enable50').checked=true;
+  $('enable100').checked=false;
+  syncSizeInputs();
+  currentImage='';
+  $('formStatus').textContent='';
+}
+$('resetBtn').onclick=resetForm;
+syncSizeInputs();
+showSession();
 </script></body></html>

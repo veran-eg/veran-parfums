@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
+  <script src="config.js?v=3"></script>
   <style>
     :root {
       --bg: #f6f1e6;
@@ -35,18 +35,15 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Top Bar */
     .announcement {
       background: var(--ink);
       color: #f6f1e6;
       text-align: center;
       font-size: 12px;
       padding: 8px 14px;
-      letter-spacing: 0.2px;
     }
     .announcement span { color: var(--gold); font-weight: 700; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -103,11 +100,10 @@
       color: var(--ink);
       font-size: 14px;
       font-weight: 600;
-      transition: 0.2s;
+      transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--gold-dark); }
     .cart-btn {
-      position: relative;
       background: var(--ink);
       color: #fff;
       border: none;
@@ -120,6 +116,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-height: 40px;
     }
     .cart-badge {
       background: var(--gold);
@@ -135,7 +132,6 @@
       padding: 0 5px;
     }
 
-    /* Hero */
     .hero {
       max-width: 1180px;
       margin: auto;
@@ -186,6 +182,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      min-height: 44px;
     }
     .btn-primary { background: var(--ink); color: #fff; }
     .btn-primary:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
@@ -205,6 +202,7 @@
       object-fit: cover;
       border-radius: 18px;
       display: block;
+      background: var(--bg-soft);
     }
     .hero-tag {
       position: absolute;
@@ -220,7 +218,6 @@
       color: var(--ink);
     }
 
-    /* Trust Strip */
     .trust-strip {
       max-width: 1180px;
       margin: 0 auto 32px;
@@ -239,7 +236,6 @@
     .trust-item strong { display: block; font-size: 13px; }
     .trust-item span { font-size: 12px; color: var(--muted); }
 
-    /* Sections */
     .section {
       max-width: 1180px;
       margin: auto;
@@ -256,13 +252,12 @@
     }
     .section-head p { color: var(--muted); font-size: 14px; }
 
-    /* Notes Filter Bar */
     .notes-wrap {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 12px;
     }
     .note-chip {
       background: var(--card);
@@ -284,7 +279,6 @@
       font-weight: 700;
     }
 
-    /* Toolbar */
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -296,8 +290,7 @@
     .search-box {
       flex: 1;
       min-width: 220px;
-      max-width: 340px;
-      position: relative;
+      max-width: 360px;
     }
     .search-box input {
       width: 100%;
@@ -327,7 +320,6 @@
       border-color: var(--ink);
     }
 
-    /* Products Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -404,7 +396,7 @@
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
@@ -412,7 +404,6 @@
     }
     .add-btn:hover { background: var(--gold-dark); }
 
-    /* About */
     .about {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -428,6 +419,7 @@
       aspect-ratio: 4/3;
       object-fit: cover;
       border-radius: 18px;
+      background: var(--bg-soft);
     }
     .about h2 { font-size: 30px; margin-bottom: 10px; font-weight: 800; }
     .about p { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
@@ -443,7 +435,6 @@
     .pillar strong { display: block; font-size: 13px; }
     .pillar span { font-size: 12px; color: var(--muted); }
 
-    /* Footer */
     footer {
       background: var(--ink);
       color: #e8e0cf;
@@ -469,7 +460,6 @@
       color: #9e9686;
     }
 
-    /* Modals */
     .overlay {
       position: fixed;
       inset: 0;
@@ -497,13 +487,13 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg);
       cursor: pointer;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
     }
     .modal-img {
@@ -538,7 +528,23 @@
     }
     .size-opt.active span { color: var(--gold); }
 
-    /* Cart / Checkout Form */
+    .cart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 44px;
+      margin-bottom: 14px;
+    }
+    .clear-cart-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -555,13 +561,14 @@
       gap: 6px;
     }
     .qty-ctrl button {
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg);
       cursor: pointer;
       font-weight: 700;
+      font-size: 15px;
     }
     .form-group { margin-bottom: 12px; }
     .form-group label {
@@ -579,7 +586,7 @@
       border: 1px solid var(--border);
       background: #fff;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
     }
     .form-group input:focus,
@@ -587,7 +594,7 @@
     .form-group textarea:focus { border-color: var(--gold); }
     .loc-btn {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px dashed var(--gold-dark);
       background: #faf5e8;
@@ -622,7 +629,6 @@
     }
     .wa-submit:hover { background: #197740; }
 
-    /* Floating WhatsApp */
     .wa-float {
       position: fixed;
       bottom: 18px;
@@ -631,7 +637,7 @@
       background: #1f8f4e;
       color: #fff;
       text-decoration: none;
-      padding: 12px 16px;
+      padding: 12px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -643,6 +649,17 @@
       padding: 34px 16px;
       color: var(--muted);
       grid-column: 1 / -1;
+    }
+    .retry-btn {
+      margin-top: 12px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     @media (max-width: 860px) {
@@ -666,7 +683,7 @@
   <header>
     <nav class="nav">
       <a href="#" class="brand">
-        <img src="logo.jpg" alt="VÉRAN PARFUMS" onerror="this.style.display='none'">
+        <img src="logo.jpg" alt="VÉRAN PARFUMS" onerror="this.onerror=null;this.style.display='none'">
         <div class="brand-text">
           <strong>VÉRAN</strong>
           <small>PARFUMS</small>
@@ -677,7 +694,7 @@
         <a href="#collection">العطور</a>
         <a href="#about">عن VÉRAN</a>
       </div>
-      <button class="cart-btn" onclick="openCart()">
+      <button class="cart-btn" type="button" onclick="openCart()">
         السلة والطلب
         <span class="cart-badge" id="cartCount">0</span>
       </button>
@@ -695,7 +712,7 @@
       </div>
     </div>
     <div class="hero-media">
-      <img src="hero.jpg" alt="Véran Parfums Bottle">
+      <img src="hero.jpg" alt="Véran Parfums Bottle" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
       <span class="hero-tag">EXTRAIT DE PARFUM</span>
     </div>
   </section>
@@ -739,10 +756,10 @@
         <input type="text" id="searchInput" placeholder="ابحث باسم العطر أو النوتات..." oninput="renderProducts()">
       </div>
       <div class="cats" id="catFilters">
-        <button class="cat-btn active" data-cat="all">الكل</button>
-        <button class="cat-btn" data-cat="men">رجالي</button>
-        <button class="cat-btn" data-cat="women">حريمي</button>
-        <button class="cat-btn" data-cat="unisex">يونيسكس</button>
+        <button class="cat-btn active" type="button" data-cat="all">الكل</button>
+        <button class="cat-btn" type="button" data-cat="men">رجالي</button>
+        <button class="cat-btn" type="button" data-cat="women">حريمي</button>
+        <button class="cat-btn" type="button" data-cat="unisex">يونيسكس</button>
       </div>
     </div>
 
@@ -753,7 +770,7 @@
 
   <section class="section" id="about">
     <div class="about">
-      <img src="hero.jpg" alt="VÉRAN Philosophy">
+      <img src="hero.jpg" alt="VÉRAN Philosophy" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
       <div>
         <span class="eyebrow">Our Philosophy</span>
         <h2>الفخامة في أبسط تفاصيلها.</h2>
@@ -774,47 +791,50 @@
         <div style="font-size:10px; letter-spacing:4px; color:var(--gold);">PARFUMS</div>
       </div>
       <div style="font-size:13px; color:#cfc6b3;">عطور بتوقيع مختلف — تواصل معنا لطلب عطرك المفضل.</div>
-      <a id="footerWa" href="#" target="_blank" class="btn" style="border-color:var(--gold); color:var(--gold);">تواصل عبر واتساب</a>
+      <a id="footerWa" href="#" target="_blank" rel="noopener" class="btn" style="border-color:var(--gold); color:var(--gold);">تواصل عبر واتساب</a>
     </div>
     <div class="copy">VÉRAN PARFUMS — ALL RIGHTS RESERVED 2026 ©</div>
   </footer>
 
-  <a id="floatWa" href="#" target="_blank" class="wa-float">تواصل واتساب</a>
+  <a id="floatWa" href="#" target="_blank" rel="noopener" class="wa-float">تواصل واتساب</a>
 
   <!-- Product Modal -->
   <div class="overlay" id="productModal">
     <div class="modal">
-      <button class="close-x" onclick="closeModal('productModal')">×</button>
-      <img id="mImg" class="modal-img" src="" alt="">
+      <button class="close-x" type="button" onclick="closeModal('productModal')" aria-label="إغلاق">×</button>
+      <img id="mImg" class="modal-img" src="" alt="" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
       <div class="card-cat" id="mCat"></div>
       <h3 id="mTitle" style="font-size:22px; font-weight:800; margin-bottom:6px;"></h3>
       <div class="card-notes" id="mNotes" style="margin-bottom:10px;"></div>
       <p id="mDesc" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></p>
       <label style="font-size:13px; font-weight:700;">اختر الحجم:</label>
       <div class="sizes" id="mSizes"></div>
-      <button class="btn btn-primary" style="width:100%;" onclick="addSelectedToCart()">أضف إلى السلة</button>
+      <button class="btn btn-primary" type="button" style="width:100%;" onclick="addSelectedToCart()">أضف إلى السلة</button>
     </div>
   </div>
 
   <!-- Cart & Checkout Modal -->
   <div class="overlay" id="cartModal">
     <div class="modal">
-      <button class="close-x" onclick="closeModal('cartModal')">×</button>
-      <h3 style="font-size:20px; font-weight:800; margin-bottom:14px;">سلة المشتريات وإتمام الطلب</h3>
+      <button class="close-x" type="button" onclick="closeModal('cartModal')" aria-label="إغلاق">×</button>
+      <div class="cart-head">
+        <h3 style="font-size:19px; font-weight:800;">سلة المشتريات وإتمام الطلب</h3>
+        <button class="clear-cart-btn" type="button" id="clearCartBtn" onclick="clearCart()" style="display:none;">تفريغ السلة</button>
+      </div>
       <div id="cartItems"></div>
 
       <div id="checkoutForm" style="display:none; margin-top:16px;">
         <h4 style="font-size:15px; font-weight:800; margin-bottom:10px;">بيانات التوصيل</h4>
         <div class="form-group">
-          <label>الاسم بالكامل *</label>
+          <label for="custName">الاسم بالكامل *</label>
           <input type="text" id="custName" placeholder="مثال: محمد إبراهيم">
         </div>
         <div class="form-group">
-          <label>رقم الموبايل (واتساب) *</label>
+          <label for="custPhone">رقم الموبايل (واتساب) *</label>
           <input type="tel" id="custPhone" placeholder="01xxxxxxxxx">
         </div>
         <div class="form-group">
-          <label>المحافظة *</label>
+          <label for="custGov">المحافظة *</label>
           <select id="custGov">
             <option value="">اختر المحافظة</option>
             <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
@@ -825,15 +845,16 @@
             <option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
             <option>سوهاج</option><option>قنا</option><option>الأقصر</option>
             <option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option>
+            <option>الوادي الجديد</option><option>شمال سيناء</option><option>جنوب سيناء</option>
           </select>
         </div>
         <div class="form-group">
-          <label>العنوان بالتفصيل *</label>
+          <label for="custAddress">العنوان بالتفصيل *</label>
           <textarea id="custAddress" rows="2" placeholder="الشارع، رقم العمارة، الدور، الشقة، علامة مميزة"></textarea>
         </div>
         <button type="button" class="loc-btn" id="locBtn" onclick="getLocation()">📍 تحديد موقعي الحالي على الخريطة (اختياري)</button>
         <div class="form-group">
-          <label>طريقة الدفع المفضلة</label>
+          <label for="custPay">طريقة الدفع المفضلة</label>
           <select id="custPay">
             <option>الدفع عند الاستلام</option>
             <option>فودافون كاش</option>
@@ -841,29 +862,47 @@
           </select>
         </div>
         <div class="form-group">
-          <label>ملاحظات إضافية (اختياري)</label>
+          <label for="custNotes">ملاحظات إضافية (اختياري)</label>
           <input type="text" id="custNotes" placeholder="ميعاد مناسب للتوصيل أو تغليف هدية...">
         </div>
         <div class="total-box">
           <span>الإجمالي</span>
           <span id="cartTotal">0 ج.م</span>
         </div>
-        <button class="wa-submit" onclick="sendOrderToWhatsApp()">إرسال الطلب كاملاً عبر واتساب</button>
+        <button class="wa-submit" type="button" onclick="sendOrderToWhatsApp()">إرسال الطلب كاملاً عبر واتساب</button>
       </div>
     </div>
   </div>
 
   <script>
-    const cfg = window.CONFIG || window.APP_CONFIG || {};
-    const SUPABASE_URL = cfg.SUPABASE_URL || window.SUPABASE_URL || '';
-    const SUPABASE_KEY = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || '';
+    const FALLBACK_URL = 'https://nkrhkbnmlkislzfhnudk.supabase.co';
+    const FALLBACK_KEY = 'sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft';
     const WA_NUMBER = '201010696422';
+
+    const PLACEHOLDER_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+        <rect width="400" height="500" fill="#eee5d3"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#977d3f" font-family="serif" font-size="36" letter-spacing="4">VÉRAN</text>
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#6c665a" font-family="sans-serif" font-size="14" letter-spacing="6">PARFUMS</text>
+      </svg>`
+    );
+
+    const cfg = window.CONFIG || window.APP_CONFIG || {};
+    const SUPABASE_URL = String(cfg.SUPABASE_URL || window.SUPABASE_URL || FALLBACK_URL).replace(/\/+$/, '');
+    const SUPABASE_KEY = String(cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || FALLBACK_KEY);
+
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) {
+      sb = null;
+    }
 
     const waBase = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن عطور VÉRAN PARFUMS')}`;
     document.getElementById('floatWa').href = waBase;
     document.getElementById('footerWa').href = waBase;
-
-    const sb = (SUPABASE_URL && SUPABASE_KEY) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     const QUICK_NOTES = ['الكل', 'عود', 'عنبر', 'فانيليا', 'مسك', 'توباكو', 'أخشاب', 'زهور', 'حمضيات', 'سويت'];
     let allProducts = [];
@@ -871,8 +910,41 @@
     let selectedNote = 'الكل';
     let currentProduct = null;
     let currentSize = null;
-    let cart = JSON.parse(localStorage.getItem('veran_cart') || '[]');
     let gpsLink = '';
+
+    function readCartStorage() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem('veran_cart') || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeCartStorage(data) {
+      try {
+        localStorage.setItem('veran_cart', JSON.stringify(data));
+      } catch {}
+    }
+
+    let cart = readCartStorage();
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeImgSrc(url) {
+      const s = String(url || '').trim();
+      if (!s) return PLACEHOLDER_IMG;
+      if (/^(https?:\/\/|data:image\/)/i.test(s)) return s;
+      if (/^[\w\-./]+\.(jpg|jpeg|png|webp|gif)$/i.test(s)) return s;
+      return PLACEHOLDER_IMG;
+    }
 
     function normalizeCat(c) {
       const s = String(c || '').toLowerCase();
@@ -891,250 +963,7 @@
     }
 
     function parseNotes(str) {
-      return String(str || '').split(/[,،-]/).map(s => s.trim()).filter(Boolean);
+      return String(str || '').split(/[,،\n|-]+/).map(s => s.trim()).filter(Boolean);
     }
 
-    function renderNotesBar() {
-      const el = document.getElementById('notesFilter');
-      el.innerHTML = QUICK_NOTES.map(n => `
-        <button class="note-chip ${selectedNote === n ? 'active' : ''}" onclick="pickNote('${n}')">${n}</button>
-      `).join('');
-    }
-
-    function pickNote(n) {
-      selectedNote = n;
-      renderNotesBar();
-      renderProducts();
-      document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function productCardHTML(p) {
-      const sizes = getSizes(p);
-      const minPrice = sizes.length ? Math.min(...sizes.map(s => s.price)) : 0;
-      const cat = normalizeCat(p.category);
-      const notes = parseNotes(p.notes).slice(0, 3);
-      return `
-        <div class="card">
-          <div class="card-img">
-            <img src="${p.image_url || 'hero.jpg'}" alt="${p.name}" onerror="this.src='hero.jpg'">
-            ${p.is_bestseller ? '<span class="badge">الأكثر طلباً</span>' : ''}
-          </div>
-          <div class="card-body">
-            <div class="card-cat">${cat.label}</div>
-            <div class="card-title">${p.name}</div>
-            ${notes.length ? `<div class="card-notes">${notes.map(n => `<span>${n}</span>`).join('')}</div>` : ''}
-            <div class="card-foot">
-              <div class="price">
-                <small>يبدأ من</small>
-                ${minPrice ? minPrice + ' ج.م' : 'حسب الطلب'}
-              </div>
-              <button class="add-btn" onclick="openProduct('${p.id}')">اختر الحجم +</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProducts() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = allProducts.filter(p => {
-        const cat = normalizeCat(p.category).key;
-        const matchCat = selectedCat === 'all' || cat === selectedCat;
-        const text = `${p.name || ''} ${p.notes || ''} ${p.description || ''}`.toLowerCase();
-        const matchNote = selectedNote === 'الكل' || text.includes(selectedNote.toLowerCase());
-        const matchSearch = !q || text.includes(q);
-        return matchCat && matchNote && matchSearch;
-      });
-
-      const grid = document.getElementById('productsGrid');
-      grid.innerHTML = filtered.length
-        ? filtered.map(productCardHTML).join('')
-        : '<div class="empty">لا توجد عطور مطابقة لبحثك حالياً.</div>';
-    }
-
-    function renderBestsellers() {
-      const best = allProducts.filter(p => p.is_bestseller);
-      const sec = document.getElementById('bestsellers');
-      if (best.length) {
-        sec.style.display = 'block';
-        document.getElementById('bestsellersGrid').innerHTML = best.map(productCardHTML).join('');
-      } else {
-        sec.style.display = 'none';
-      }
-    }
-
-    function openProduct(id) {
-      const p = allProducts.find(x => String(x.id) === String(id));
-      if (!p) return;
-      currentProduct = p;
-      const sizes = getSizes(p);
-      currentSize = sizes[0] || { label: '50ml', price: 0 };
-
-      document.getElementById('mImg').src = p.image_url || 'hero.jpg';
-      document.getElementById('mCat').textContent = normalizeCat(p.category).label;
-      document.getElementById('mTitle').textContent = p.name;
-      document.getElementById('mDesc').textContent = p.description || '';
-      const notes = parseNotes(p.notes);
-      document.getElementById('mNotes').innerHTML = notes.map(n => `<span>${n}</span>`).join('');
-
-      document.getElementById('mSizes').innerHTML = sizes.map((s, i) => `
-        <button class="size-opt ${i === 0 ? 'active' : ''}" onclick="selectSize(this, '${s.label}', ${s.price})">
-          <strong>${s.label}</strong>
-          <span>${s.price} ج.م</span>
-        </button>
-      `).join('');
-
-      document.getElementById('productModal').classList.add('open');
-    }
-
-    function selectSize(btn, label, price) {
-      document.querySelectorAll('.size-opt').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentSize = { label, price };
-    }
-
-    function addSelectedToCart() {
-      if (!currentProduct || !currentSize) return;
-      const key = `${currentProduct.id}_${currentSize.label}`;
-      const existing = cart.find(i => i.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({
-        key,
-        name: currentProduct.name,
-        size: currentSize.label,
-        price: currentSize.price,
-        qty: 1
-      });
-      saveCart();
-      closeModal('productModal');
-      openCart();
-    }
-
-    function saveCart() {
-      localStorage.setItem('veran_cart', JSON.stringify(cart));
-      const count = cart.reduce((a, b) => a + b.qty, 0);
-      document.getElementById('cartCount').textContent = count;
-    }
-
-    function changeQty(key, delta) {
-      const item = cart.find(i => i.key === key);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
-      saveCart();
-      renderCart();
-    }
-
-    function renderCart() {
-      const box = document.getElementById('cartItems');
-      const form = document.getElementById('checkoutForm');
-      if (!cart.length) {
-        box.innerHTML = '<div class="empty">السلة فارغة حالياً — اختر عطرك المفضل أولاً.</div>';
-        form.style.display = 'none';
-        return;
-      }
-      box.innerHTML = cart.map(i => `
-        <div class="cart-item">
-          <div>
-            <strong>${i.name} (${i.size})</strong>
-            <small>${i.price} ج.م × ${i.qty} = ${i.price * i.qty} ج.م</small>
-          </div>
-          <div class="qty-ctrl">
-            <button onclick="changeQty('${i.key}', -1)">-</button>
-            <span>${i.qty}</span>
-            <button onclick="changeQty('${i.key}', 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-      const total = cart.reduce((a, b) => a + (b.price * b.qty), 0);
-      document.getElementById('cartTotal').textContent = total + ' ج.م';
-      form.style.display = 'block';
-    }
-
-    function openCart() {
-      renderCart();
-      document.getElementById('cartModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function getLocation() {
-      const btn = document.getElementById('locBtn');
-      if (!navigator.geolocation) {
-        alert('المتصفح لا يدعم تحديد الموقع.');
-        return;
-      }
-      btn.textContent = 'جاري تحديد الموقع...';
-      navigator.geolocation.getCurrentPosition(pos => {
-        gpsLink = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-        btn.textContent = '✅ تم حفظ موقعك على الخريطة';
-      }, () => {
-        btn.textContent = '📍 تعذّر تحديد الموقع (يمكنك كتابة العنوان فقط)';
-      });
-    }
-
-    function sendOrderToWhatsApp() {
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const gov = document.getElementById('custGov').value.trim();
-      const address = document.getElementById('custAddress').value.trim();
-      const pay = document.getElementById('custPay').value;
-      const notes = document.getElementById('custNotes').value.trim();
-
-      if (!name || !phone || !gov || !address) {
-        alert('من فضلك املأ الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل.');
-        return;
-      }
-
-      const itemsText = cart.map((i, idx) =>
-        `${idx + 1}. ${i.name} (${i.size}) × ${i.qty} = ${i.price * i.qty} ج.م`
-      ).join('\n');
-      const total = cart.reduce((a, b) => a + (b.price * b.qty), 0);
-
-      let msg = `طلب جديد من موقع VÉRAN PARFUMS\n\n`;
-      msg += `*المنتجات:*\n${itemsText}\n\n`;
-      msg += `*الإجمالي:* ${total} ج.م\n`;
-      msg += `------------------\n`;
-      msg += `*الاسم:* ${name}\n`;
-      msg += `*الموبايل:* ${phone}\n`;
-      msg += `*المحافظة:* ${gov}\n`;
-      msg += `*العنوان:* ${address}\n`;
-      if (gpsLink) msg += `*الموقع على الخريطة:* ${gpsLink}\n`;
-      msg += `*طريقة الدفع:* ${pay}\n`;
-      if (notes) msg += `*ملاحظات:* ${notes}\n`;
-
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    document.querySelectorAll('.cat-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedCat = btn.dataset.cat;
-        renderProducts();
-      });
-    });
-
-    async function loadProducts() {
-      if (!sb) {
-        document.getElementById('productsGrid').innerHTML = '<div class="empty">تأكد من إعداد ملف config.js بشكل صحيح.</div>';
-        return;
-      }
-      const { data, error } = await sb.from('products').select('*').order('id', { ascending: false });
-      if (error) {
-        document.getElementById('productsGrid').innerHTML = '<div class="empty">حدث خطأ أثناء تحميل العطور.</div>';
-        return;
-      }
-      allProducts = data || [];
-      renderBestsellers();
-      renderProducts();
-    }
-
-    renderNotesBar();
-    saveCart();
-    loadProducts();
-  </script>
-</body>
-</html>
+    function renderNotes

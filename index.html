@@ -2237,4 +2237,389 @@
       document.querySelectorAll('.pyramid-tier').forEach(function (el) {
         el.classList.toggle('highlight', el.getAttribute('data-tier') === m.tier);
       });
-      document.getElementById('spNoteStory').innerHTML = '<strong style="color:var(--gold-dark);">' + m.icon + ' ' + escape
+      document.getElementById('spNoteStory').innerHTML = '<strong style="color:var(--gold-dark);">' + m.icon + ' ' + escapeHtml(m.name) + ':</strong> ' + escapeHtml(m.desc);
+    }
+
+    document.getElementById('spOrbitLayer').addEventListener('click', function (e) {
+      var orb = e.target.closest('[data-note-idx]');
+      if (orb) focusNote(Number(orb.getAttribute('data-note-idx')));
+    });
+    document.getElementById('spPyramidTiers').addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-note-idx]');
+      if (chip) focusNote(Number(chip.getAttribute('data-note-idx')));
+    });
+
+    document.getElementById('spArena').addEventListener('mousemove', function (e) {
+      var rect = this.getBoundingClientRect();
+      var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+      var dy = ((e.clientY - rect.top) / rect.height - 0.5) * -14;
+      document.getElementById('spBottleArch').style.transform = 'rotateY(' + dx.toFixed(1) + 'deg) rotateX(' + dy.toFixed(1) + 'deg)';
+    });
+    document.getElementById('spArena').addEventListener('mouseleave', function () {
+      document.getElementById('spBottleArch').style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+
+    document.getElementById('spSizes').addEventListener('click', function (e) {
+      var btn = e.target.closest('.sp-size-btn');
+      if (!btn) return;
+      document.querySelectorAll('.sp-size-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeSpotSize = { label: btn.getAttribute('data-label'), price: Number(btn.getAttribute('data-price')) || 0 };
+    });
+
+    /* Fly-to-Cart Animation + Toast */
+    function addSpotlightToCart(sourceBtn) {
+      var p = filteredProducts[activeSpotIdx];
+      if (!p || !activeSpotSize) return;
+
+      var key = String(p.id) + '_' + activeSpotSize.label;
+      var existing = cart.find(function (i) { return i.key === key; });
+      if (existing) {
+        existing.qty = (Number(existing.qty) || 1) + 1;
+        existing.image_url = p.image_url || existing.image_url || '';
+      } else {
+        cart.push({
+          key: key,
+          id: p.id,
+          name: p.name,
+          size: activeSpotSize.label,
+          price: Number(activeSpotSize.price) || 0,
+          image_url: p.image_url || '',
+          qty: 1
+        });
+      }
+      writeCartStorage(cart);
+
+      var targetCartBtn = document.getElementById('spotlightModal').classList.contains('open')
+        ? document.getElementById('spCartMiniBtn')
+        : document.getElementById('cartTriggerBtn');
+
+      animateFlyToCart(sourceBtn, targetCartBtn, safeImgSrc(p.image_url), function () {
+        updateCartBadges();
+        [document.getElementById('cartTriggerBtn'), document.getElementById('spCartMiniBtn')].forEach(function (el) {
+          if (!el) return;
+          el.classList.remove('bump');
+          void el.offsetWidth;
+          el.classList.add('bump');
+        });
+        showAddedToast(p, activeSpotSize.label);
+      });
+    }
+
+    function animateFlyToCart(sourceEl, targetEl, imgSrc, onArrive) {
+      if (!targetEl) { onArrive(); return; }
+      var startRect = sourceEl.getBoundingClientRect();
+      var endRect = targetEl.getBoundingClientRect();
+
+      var startX = startRect.left + startRect.width / 2 - 27;
+      var startY = startRect.top + startRect.height / 2 - 27;
+      var endX = endRect.left + endRect.width / 2 - 27;
+      var endY = endRect.top + endRect.height / 2 - 27;
+
+      var token = document.createElement('div');
+      token.className = 'fly-token';
+      token.style.left = startX + 'px';
+      token.style.top = startY + 'px';
+      var img = document.createElement('img');
+      img.src = imgSrc || PLACEHOLDER_IMG;
+      token.appendChild(img);
+      document.body.appendChild(token);
+
+      var midX = (startX + endX) / 2;
+      var midY = Math.min(startY, endY) - 85;
+
+      if (typeof token.animate === 'function') {
+        var anim = token.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: 'translate(' + (midX - startX) + 'px, ' + (midY - startY) + 'px) scale(0.75)', opacity: 0.95, offset: 0.48 },
+          { transform: 'translate(' + (endX - startX) + 'px, ' + (endY - startY) + 'px) scale(0.22)', opacity: 0.3 }
+        ], { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+        anim.onfinish = function () { token.remove(); onArrive(); };
+      } else {
+        setTimeout(function () { token.remove(); onArrive(); }, 350);
+      }
+    }
+
+    function showAddedToast(product, sizeLabel) {
+      var wrap = document.getElementById('toastWrap');
+      var toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML =
+        '<img src="' + escapeHtml(safeImgSrc(product.image_url)) + '" alt="">' +
+        '<div class="toast-body">' +
+          '<strong>تمت الإضافة للسلة ✓</strong>' +
+          '<span>' + escapeHtml(product.name) + ' • ' + escapeHtml(sizeLabel) + '</span>' +
+        '</div>' +
+        '<button type="button" class="toast-action">عرض السلة</button>';
+
+      toast.querySelector('.toast-action').addEventListener('click', function () {
+        toast.remove();
+        openCartDrawer();
+      });
+
+      wrap.appendChild(toast);
+      requestAnimationFrame(function () { toast.classList.add('show'); });
+      setTimeout(function () {
+        toast.classList.remove('show');
+        setTimeout(function () { if (toast.parentNode) toast.remove(); }, 320);
+      }, 3200);
+    }
+
+    function updateCartBadges() {
+      var count = cart.reduce(function (a, b) { return a + (Number(b.qty) || 0); }, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('spCartCount').textContent = count;
+      document.getElementById('mobileCartCount').textContent = count;
+      document.getElementById('drawerCountLabel').textContent = '(' + count + ')';
+    }
+
+    /* 2-Step Cart Drawer -> Checkout Modal */
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('mobileDrawer').classList.remove('open');
+      document.getElementById('checkoutModal').classList.remove('open');
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+
+    function openMobileMenu() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('checkoutModal').classList.remove('open');
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('mobileDrawer').classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeCartOverlays() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('mobileDrawer').classList.remove('open');
+      document.getElementById('checkoutModal').classList.remove('open');
+      if (!document.getElementById('spotlightModal').classList.contains('open')) {
+        document.body.classList.remove('no-scroll');
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (document.getElementById('backdrop').classList.contains('open')) {
+          closeCartOverlays();
+        } else if (document.getElementById('spotlightModal').classList.contains('open')) {
+          closeSpotlight();
+        }
+      } else if (document.getElementById('spotlightModal').classList.contains('open')) {
+        if (e.key === 'ArrowLeft') stepSpotlight(1);
+        if (e.key === 'ArrowRight') stepSpotlight(-1);
+      }
+    });
+
+    function renderCartDrawer() {
+      var box = document.getElementById('cartDrawerItems');
+      var foot = document.getElementById('cartDrawerFoot');
+      var clearBtn = document.getElementById('clearCartBtn');
+      updateCartBadges();
+
+      if (!cart.length) {
+        box.innerHTML =
+          '<div class="empty-state">' +
+            '<strong style="display:block; color:var(--ink); font-size:15px; margin-bottom:6px;">سلة التسوق فارغة</strong>' +
+            '<p style="font-size:13px;">اختر عطرك المفضل من المعرض وأضفه للسلة.</p>' +
+          '</div>';
+        foot.style.display = 'none';
+        clearBtn.style.display = 'none';
+        return;
+      }
+
+      box.innerHTML = cart.map(function (i) {
+        var price = Number(i.price) || 0;
+        var qty = Number(i.qty) || 1;
+        return (
+          '<div class="cart-row">' +
+            '<img class="cart-thumb" src="' + escapeHtml(safeImgSrc(i.image_url)) + '" alt="' + escapeHtml(i.name) + '" data-fb-img="1">' +
+            '<div class="cart-info">' +
+              '<h4>' + escapeHtml(i.name) + '</h4>' +
+              '<div class="cart-meta">الحجم: ' + escapeHtml(i.size) + ' • ' + formatPrice(price) + '</div>' +
+              '<div class="cart-controls">' +
+                '<div class="stepper">' +
+                  '<button type="button" data-qty-key="' + escapeHtml(i.key) + '" data-delta="-1">-</button>' +
+                  '<span>' + qty + '</span>' +
+                  '<button type="button" data-qty-key="' + escapeHtml(i.key) + '" data-delta="1">+</button>' +
+                '</div>' +
+                '<span class="cart-line-price">' + (price > 0 ? (price * qty) + ' ج.م' : 'حسب الطلب') + '</span>' +
+                '<button type="button" class="remove-item-btn" data-remove-key="' + escapeHtml(i.key) + '" aria-label="حذف">✕</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      box.querySelectorAll('img[data-fb-img="1"]').forEach(function (img) { attachFallback(img, false); });
+
+      var total = cart.reduce(function (a, b) { return a + ((Number(b.price) || 0) * (Number(b.qty) || 1)); }, 0);
+      document.getElementById('drawerSubtotal').textContent = total > 0 ? total + ' ج.م' : 'يُحدد عند التأكيد';
+      foot.style.display = 'block';
+      clearBtn.style.display = 'inline-block';
+    }
+
+    document.getElementById('cartDrawerItems').addEventListener('click', function (e) {
+      var qtyBtn = e.target.closest('[data-qty-key]');
+      if (qtyBtn) {
+        var key = qtyBtn.getAttribute('data-qty-key');
+        var delta = Number(qtyBtn.getAttribute('data-delta'));
+        var item = cart.find(function (i) { return i.key === key; });
+        if (!item) return;
+        item.qty = (Number(item.qty) || 1) + delta;
+        if (item.qty <= 0) cart = cart.filter(function (i) { return i.key !== key; });
+        writeCartStorage(cart);
+        renderCartDrawer();
+        return;
+      }
+      var remBtn = e.target.closest('[data-remove-key]');
+      if (remBtn) {
+        cart = cart.filter(function (i) { return i.key !== remBtn.getAttribute('data-remove-key'); });
+        writeCartStorage(cart);
+        renderCartDrawer();
+      }
+    });
+
+    function clearCart() {
+      cart = [];
+      writeCartStorage(cart);
+      renderCartDrawer();
+    }
+
+    function goToCheckout() {
+      if (!cart.length) return;
+      var count = cart.reduce(function (a, b) { return a + (Number(b.qty) || 1); }, 0);
+      var total = cart.reduce(function (a, b) { return a + ((Number(b.price) || 0) * (Number(b.qty) || 1)); }, 0);
+      document.getElementById('accTitle').textContent = 'ملخص الطلب (' + count + ' ' + (count === 1 ? 'منتج' : 'منتجات') + ') ▾';
+      document.getElementById('checkoutTotalTop').textContent = total > 0 ? total + ' ج.م' : 'يُحدد عند التأكيد';
+      document.getElementById('checkoutSummaryList').innerHTML = cart.map(function (i) {
+        var sub = (Number(i.price) || 0) * (Number(i.qty) || 1);
+        return '<div class="acc-item"><span>' + escapeHtml(i.name) + ' (' + escapeHtml(i.size) + ') × ' + (Number(i.qty) || 1) + '</span><strong>' + (sub > 0 ? sub + ' ج.م' : 'حسب الطلب') + '</strong></div>';
+      }).join('');
+
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('checkoutModal').classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+
+    function backToCart() {
+      document.getElementById('checkoutModal').classList.remove('open');
+      renderCartDrawer();
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function toggleOrderSummary() {
+      document.getElementById('checkoutSummaryList').classList.toggle('open');
+    }
+
+    document.getElementById('payOptions').addEventListener('click', function (e) {
+      var btn = e.target.closest('.pay-opt');
+      if (!btn) return;
+      document.querySelectorAll('.pay-opt').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      selectedPay = btn.getAttribute('data-pay');
+    });
+
+    function getLocation() {
+      var btn = document.getElementById('locBtn');
+      if (!navigator.geolocation) { alert('المتصفح لا يدعم تحديد الموقع.'); return; }
+      btn.querySelector('span').textContent = 'جاري تحديد الموقع...';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        gpsLink = 'https://maps.google.com/?q=' + pos.coords.latitude + ',' + pos.coords.longitude;
+        btn.querySelector('span').textContent = 'تم حفظ موقعك على الخريطة بنجاح ✓';
+      }, function () {
+        btn.querySelector('span').textContent = 'تعذّر تحديد الموقع (اكتب العنوان بالتفصيل)';
+      });
+    }
+
+    function sendOrderToWhatsApp() {
+      var name = document.getElementById('custName').value.trim();
+      var phone = document.getElementById('custPhone').value.trim();
+      var gov = document.getElementById('custGov').value.trim();
+      var address = document.getElementById('custAddress').value.trim();
+      var notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !phone || !gov || !address) {
+        alert('من فضلك املأ الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل.');
+        return;
+      }
+
+      var itemsText = cart.map(function (i, idx) {
+        var sub = (Number(i.price) || 0) * (Number(i.qty) || 1);
+        return (idx + 1) + '. ' + i.name + ' (' + i.size + ') × ' + (Number(i.qty) || 1) + ' = ' + (sub > 0 ? sub + ' ج.م' : 'حسب الطلب');
+      }).join('\n');
+      var total = cart.reduce(function (a, b) { return a + ((Number(b.price) || 0) * (Number(b.qty) || 1)); }, 0);
+
+      var msg = 'طلب جديد من متجر VÉRAN PARFUMS\n\n';
+      msg += '*المنتجات:*\n' + itemsText + '\n\n';
+      msg += '*الإجمالي:* ' + (total > 0 ? total + ' ج.م' : 'يُحدد عند التأكيد') + '\n';
+      msg += '------------------\n';
+      msg += '*الاسم:* ' + name + '\n';
+      msg += '*الموبايل:* ' + phone + '\n';
+      msg += '*المحافظة:* ' + gov + '\n';
+      msg += '*العنوان:* ' + address + '\n';
+      if (gpsLink) msg += '*الموقع:* ' + gpsLink + '\n';
+      msg += '*طريقة الدفع:* ' + selectedPay + '\n';
+      if (notes) msg += '*ملاحظات:* ' + notes + '\n';
+
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    /* Direct Supabase Fetch */
+    function fetchWithTimeout(url, headers, timeoutMs) {
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+      return fetch(url, {
+        method: 'GET',
+        headers: headers,
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      }).finally(function () { if (timer) clearTimeout(timer); });
+    }
+
+    function fetchProductsDirect(ordered) {
+      var headers = { 'apikey': SUPABASE_KEY, 'Accept': 'application/json' };
+      if (SUPABASE_KEY.indexOf('eyJ') === 0) headers['Authorization'] = 'Bearer ' + SUPABASE_KEY;
+      var url = SUPABASE_URL + '/rest/v1/products?select=*' + (ordered ? '&order=id.desc' : '');
+      return fetchWithTimeout(url, headers, 12000).then(function (resp) {
+        return resp.text().then(function (text) {
+          var json = null;
+          try { json = text ? JSON.parse(text) : null; } catch (e) {}
+          if (!resp.ok) {
+            return { data: null, error: { message: (json && (json.message || json.error || json.details)) || ('HTTP ' + resp.status) } };
+          }
+          return { data: Array.isArray(json) ? json : [], error: null };
+        });
+      });
+    }
+
+    function loadProducts() {
+      renderSkeletons();
+      fetchProductsDirect(true).then(function (res) {
+        if (res.error && /id|order|column/i.test(String(res.error.message || ''))) {
+          return fetchProductsDirect(false);
+        }
+        return res;
+      }).then(function (res) {
+        if (res.error) {
+          document.getElementById('alcovesGrid').innerHTML =
+            '<div class="empty-state">تعذّر تحميل العطور حالياً.<br><button class="mini-explore-btn" style="margin-top:12px;" onclick="loadProducts()">إعادة المحاولة</button></div>';
+          return;
+        }
+        allProducts = res.data || [];
+        renderGallery();
+      }).catch(function () {
+        document.getElementById('alcovesGrid').innerHTML =
+          '<div class="empty-state">تعذّر الاتصال بقاعدة البيانات.<br><button class="mini-explore-btn" style="margin-top:12px;" onclick="loadProducts()">إعادة المحاولة</button></div>';
+      });
+    }
+
+    renderNotesFilter();
+    updateCartBadges();
+    loadProducts();
+  </script>
+</body>
+</html>

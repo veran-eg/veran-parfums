@@ -4,798 +4,742 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوحة التحكم | VÉRAN PARFUMS</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js?v=3"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f1e6;
+      --bg: #f7f2e8;
+      --surface: #f1e9da;
       --card: #fffdf9;
-      --ink: #171713;
-      --muted: #6c665a;
-      --gold: #b69a55;
-      --border: #e2d8c3;
+      --ink: #1b1713;
+      --ink-soft: #4a4238;
+      --muted: #827666;
+      --gold: #b89348;
+      --gold-dark: #8e6e2e;
+      --border: rgba(142, 110, 46, 0.2);
+      --border-strong: rgba(142, 110, 46, 0.42);
       --danger: #b42318;
-      --ok: #17693a;
+      --success: #16794c;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 16px;
-      overflow-x: hidden;
+      line-height: 1.6;
+      padding-bottom: 50px;
     }
-    .wrap { max-width: 1050px; margin: auto; }
-    .top {
+
+    header {
+      background: #1b1713;
+      color: #f5efe4;
+      padding: 14px 20px;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .head-inner {
+      max-width: 1180px;
+      margin: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
     }
-    .top h1 { font-size: 22px; font-weight: 800; }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .status-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-    }
-    .status-pill.ok { background: #e8f7ee; color: var(--ok); border-color: #b8e6ca; }
-    .status-pill.err { background: #fdecec; color: var(--danger); border-color: #f5c2c0; }
-
-    .btn {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
+    .brand-title strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: 3px;
       color: #fff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      display: block;
+      line-height: 1;
+    }
+    .brand-title span {
+      font-size: 11px;
+      color: #d9b66c;
+    }
+    .head-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-link {
       text-decoration: none;
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      color: #f5efe4;
+      border: 1px solid rgba(217, 182, 108, 0.45);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.2s;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-light { background: var(--card); color: var(--ink); border-color: var(--border); }
-    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-link:hover { background: var(--gold); color: #1b1713; }
 
-    .stats {
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: 440px 1fr;
+      gap: 24px;
+      align-items: start;
     }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-    .stat strong { font-size: 24px; display: block; color: var(--gold); }
-    .stat span { font-size: 12px; color: var(--muted); }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(68, 52, 26, 0.06);
     }
-    .panel h2 { font-size: 18px; margin-bottom: 14px; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-head h2 { font-size: 18px; font-weight: 800; }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
     .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-      font-size: 14px;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .upload-box {
-      border: 2px dashed var(--gold);
-      background: #faf5e8;
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .upload-preview {
-      width: 84px;
-      height: 104px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #fff;
-      display: none;
-      flex-shrink: 0;
-    }
-    .upload-info { flex: 1; min-width: 210px; }
-    .file-input {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 10px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .file-input::file-selector-button {
-      background: var(--ink);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      margin-left: 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .upload-status {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      display: block;
-      font-weight: 700;
-    }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip {
-      font-size: 12px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .sizes-grid {
+    .prices-row {
+      grid-column: 1 / -1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    .size-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
-    .check input { width: 18px; height: 18px; flex-shrink: 0; }
 
-    .list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
     }
-    .item {
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
       background: #fff;
-      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 147, 72, 0.14);
+    }
+
+    .media-box {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
       border-radius: 14px;
       padding: 12px;
       display: flex;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
     }
-    .item img {
-      width: 78px;
-      height: 94px;
-      object-fit: cover;
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 14px;
       border-radius: 10px;
-      background: var(--bg);
-      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .item-body { flex: 1; min-width: 0; }
-    .item-body h3 { font-size: 15px; word-break: break-word; }
-    .item-meta { font-size: 12px; color: var(--muted); margin: 4px 0; }
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .actions button { padding: 6px 12px; font-size: 11px; min-height: 32px; }
+    .file-label:hover { background: var(--gold-dark); }
+    .file-label input { display: none; }
+    .hint { font-size: 11.5px; color: var(--muted); }
 
-    .msg {
-      padding: 12px 14px;
+    .preview-img {
+      width: 90px;
+      height: 112px;
+      object-fit: cover;
       border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+      background: var(--surface);
+    }
+    .preview-video {
+      width: 100%;
+      max-height: 180px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+      background: #1b1713;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 14px;
-      display: none;
-      line-height: 1.6;
-      white-space: pre-line;
-      word-break: break-word;
+      cursor: pointer;
     }
-    .msg.ok { display: block; background: #e8f7ee; color: var(--ok); border: 1px solid #b8e6ca; }
-    .msg.err { display: block; background: #fdecec; color: var(--danger); border: 1px solid #f5c2c0; }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--gold-dark); }
 
-    @media (max-width: 700px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .form-grid, .sizes-grid { grid-template-columns: 1fr; }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; }
+    .btn {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--gold-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      flex: 0.5;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+    }
+    .status-msg.ok { display: block; background: #e8f7ee; color: var(--success); border: 1px solid #a7dfc0; }
+    .status-msg.err { display: block; background: #fdecec; color: var(--danger); border: 1px solid #f5bcbc; }
+
+    /* Products List */
+    .search-box {
+      width: 220px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    .prod-item {
+      display: flex;
+      gap: 14px;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      align-items: center;
+    }
+    .prod-thumb {
+      width: 68px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prod-info h3 { font-size: 15.5px; font-weight: 800; }
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--gold-dark);
+    }
+    .tag.video-tag { background: #1b1713; color: #e5c377; border-color: #1b1713; }
+    .prod-prices { font-size: 12px; color: var(--ink-soft); margin: 4px 0; font-weight: 600; }
+    .prod-notes { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .item-actions { display: flex; flex-direction: column; gap: 6px; }
+    .sm-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sm-btn:hover { background: var(--ink); color: #fff; }
+    .sm-btn.del { color: var(--danger); border-color: rgba(180, 35, 24, 0.3); }
+    .sm-btn.del:hover { background: var(--danger); color: #fff; }
+
+    /* Optional Password Gate (only if ADMIN_PASSWORD exists in config.js) */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 23, 19, 0.92);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-gate.open { display: flex; }
+    .auth-box {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .container { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <h1>لوحة تحكم VÉRAN PARFUMS</h1>
-      <div class="top-actions">
-        <span id="connStatus" class="status-pill">جاري الاتصال...</span>
-        <button type="button" class="btn btn-light" onclick="load()" style="padding:8px 14px;">تحديث</button>
-        <a href="index.html" class="btn btn-light" style="padding:8px 14px;">عرض المتجر ←</a>
-      </div>
-    </div>
 
-    <div class="stats">
-      <div class="stat"><strong id="sTotal">0</strong><span>إجمالي العطور</span></div>
-      <div class="stat"><strong id="sBest">0</strong><span>الأكثر طلباً</span></div>
-      <div class="stat"><strong id="sMen">0</strong><span>رجالي</span></div>
-      <div class="stat"><strong id="sWomen">0</strong><span>حريمي</span></div>
-    </div>
-
-    <div class="panel">
-      <h2 id="formTitle">إضافة عطر جديد</h2>
-      <div id="msgBox" class="msg"></div>
-      <input type="hidden" id="editId">
-      <input type="hidden" id="pImgData">
-      <div class="form-grid">
-        <div>
-          <label for="pName">اسم العطر *</label>
-          <input type="text" id="pName" placeholder="مثال: ناكسس">
-        </div>
-        <div>
-          <label for="pCat">التصنيف</label>
-          <select id="pCat">
-            <option value="رجالي">رجالي</option>
-            <option value="حريمي">حريمي</option>
-            <option value="يونيسكس">يونيسكس</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="pNotes">النوتات العطرية (افصل بينها بفاصلة)</label>
-          <input type="text" id="pNotes" placeholder="مثال: حمضيات, عود, فانيليا">
-          <div class="chips" id="noteChips">
-            <span class="chip" data-note="عود">+ عود</span>
-            <span class="chip" data-note="عنبر">+ عنبر</span>
-            <span class="chip" data-note="فانيليا">+ فانيليا</span>
-            <span class="chip" data-note="مسك">+ مسك</span>
-            <span class="chip" data-note="توباكو">+ توباكو</span>
-            <span class="chip" data-note="أخشاب">+ أخشاب</span>
-            <span class="chip" data-note="زهور">+ زهور</span>
-            <span class="chip" data-note="حمضيات">+ حمضيات</span>
-            <span class="chip" data-note="سويت">+ سويت</span>
-          </div>
-        </div>
-        <div class="full">
-          <label for="pDesc">وصف مختصر للعطر</label>
-          <textarea id="pDesc" rows="2" placeholder="رائحة دافئة فاخرة تناسب السهرات..."></textarea>
-        </div>
-        <div class="full">
-          <label for="pImgFile">صورة العطر (اختارها مباشرة من الجهاز)</label>
-          <div class="upload-box">
-            <img id="imgPreview" class="upload-preview" alt="معاينة الصورة">
-            <div class="upload-info">
-              <input type="file" id="pImgFile" class="file-input" accept="image/*">
-              <span id="uploadStatus" class="upload-status">لم يتم اختيار صورة بعد</span>
-            </div>
-            <button type="button" class="btn btn-light" style="padding:7px 14px; font-size:12px;" onclick="clearImage()">إزالة</button>
-          </div>
-        </div>
-        <div class="full">
-          <label>الأحجام والأسعار (فعّل الحجم واكتب سعره)</label>
-          <div class="sizes-grid">
-            <div class="size-box">
-              <label class="check"><input type="checkbox" id="en30" checked> حجم 30ml</label>
-              <input type="number" id="pr30" min="0" inputmode="numeric" placeholder="السعر بالجنيه">
-            </div>
-            <div class="size-box">
-              <label class="check"><input type="checkbox" id="en50" checked> حجم 50ml</label>
-              <input type="number" id="pr50" min="0" inputmode="numeric" placeholder="السعر بالجنيه">
-            </div>
-            <div class="size-box">
-              <label class="check"><input type="checkbox" id="en100" checked> حجم 100ml</label>
-              <input type="number" id="pr100" min="0" inputmode="numeric" placeholder="السعر بالجنيه">
-            </div>
-          </div>
-        </div>
-        <div class="full">
-          <label class="check"><input type="checkbox" id="pBest"> عرض هذا العطر في قسم "الأكثر طلباً" على الرئيسية</label>
-        </div>
+  <div class="auth-gate" id="authGate">
+    <div class="auth-box">
+      <h2 style="margin-bottom:8px;">دخول لوحة التحكم</h2>
+      <p class="hint" style="margin-bottom:14px;">أدخل كلمة مرور الإدارة للمتابعة</p>
+      <div class="field" style="margin-bottom:12px;">
+        <input type="password" id="gatePassword" placeholder="كلمة المرور">
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-        <button type="button" id="saveBtn" class="btn" onclick="saveProduct()">حفظ العطر</button>
-        <button type="button" class="btn btn-light" onclick="resetForm()">مسح / إضافة جديد</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="top" style="margin-bottom:12px;">
-        <h2>العطور الحالية</h2>
-        <input type="text" id="adminSearch" placeholder="ابحث في العطور..." style="max-width:260px;" oninput="renderList()">
-      </div>
-      <div class="list" id="list">جاري التحميل...</div>
+      <button class="btn btn-primary" style="width:100%;" onclick="checkGatePassword()">دخول</button>
     </div>
   </div>
 
+  <header>
+    <div class="head-inner">
+      <div class="brand-title">
+        <strong>VÉRAN ADMIN</strong>
+        <span>إدارة العطور والأسعار وفيديوهات العرض</span>
+      </div>
+      <div class="head-actions">
+        <a href="index.html" target="_blank" class="btn-link">معاينة المتجر ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Add / Edit Perfume Form -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="formTitle">إضافة عطر جديد</h2>
+        <span class="hint" id="editBadge"></span>
+      </div>
+
+      <form id="productForm" onsubmit="saveProduct(event)">
+        <input type="hidden" id="editId" value="">
+        <div class="form-grid">
+          <div class="field">
+            <label for="pName">اسم العطر *</label>
+            <input type="text" id="pName" placeholder="مثال: نسيم" required>
+          </div>
+
+          <div class="field">
+            <label for="pCat">التصنيف *</label>
+            <select id="pCat">
+              <option value="رجالي">رجالي</option>
+              <option value="حريمي">حريمي</option>
+              <option value="يونيسكس">يونيسكس</option>
+            </select>
+          </div>
+
+          <div class="prices-row">
+            <div class="field">
+              <label for="p30">سعر 30ml</label>
+              <input type="number" id="p30" min="0" placeholder="0">
+            </div>
+            <div class="field">
+              <label for="p50">سعر 50ml</label>
+              <input type="number" id="p50" min="0" placeholder="300">
+            </div>
+            <div class="field">
+              <label for="p100">سعر 100ml</label>
+              <input type="number" id="p100" min="0" placeholder="450">
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="pNotes">النوتات العطرية (افصل بينهم بفاصلة ،)</label>
+            <input type="text" id="pNotes" placeholder="حمضيات، جريب فروت، ليمون، نعناع، فلفل وردي، أخشاب، عنبر">
+          </div>
+
+          <div class="field full">
+            <label for="pDesc">الوصف المختصر</label>
+            <textarea id="pDesc" rows="3" placeholder="اكتب وصفاً جذاباً يوضح طابع العطر وثباته..."></textarea>
+          </div>
+
+          <!-- Image Upload / URL -->
+          <div class="field full">
+            <label>صورة العطر *</label>
+            <div class="media-box">
+              <div class="upload-row">
+                <label class="file-label">
+                  <span>اختر صورة من الجهاز</span>
+                  <input type="file" id="imgFileInput" accept="image/*" onchange="handleImageUpload(this)">
+                </label>
+                <span class="hint" id="imgStatus">يتم ضغط الصورة تلقائياً لتعمل بسرعة</span>
+              </div>
+              <input type="text" id="pImgUrl" placeholder="أو الصق رابط/اسم الصورة هنا (مثال: nasim.jpg)" oninput="updateImgPreview()">
+              <img id="imgPreview" class="preview-img" alt="معاينة">
+            </div>
+          </div>
+
+          <!-- Video Upload / Filename / URL -->
+          <div class="field full">
+            <label>فيديو فتح العطر 3D (اختياري)</label>
+            <div class="media-box">
+              <div class="upload-row">
+                <label class="file-label">
+                  <span>رفع فيديو MP4 لـ Supabase</span>
+                  <input type="file" id="vidFileInput" accept="video/mp4,video/webm" onchange="handleVideoUpload(this)">
+                </label>
+                <span class="hint" id="vidStatus">أو اكتب اسم الملف المرفوع على GitHub</span>
+              </div>
+              <input type="text" id="pVidUrl" placeholder="مثال: nasim.mp4 أو رابط https://..." oninput="updateVidPreview()">
+              <video id="vidPreview" class="preview-video" controls muted playsinline></video>
+            </div>
+          </div>
+
+          <div class="full">
+            <label class="check-row">
+              <input type="checkbox" id="pBest">
+              <span>تمييز العطر بشارة «الأكثر طلباً»</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="saveBtn" class="btn btn-primary">حفظ العطر</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display:none;" onclick="resetForm()">إلغاء</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- Existing Products List -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>العطور الحالية (<span id="prodCount">0</span>)</h2>
+        <input type="text" id="adminSearch" class="search-box" placeholder="بحث سريع..." oninput="renderList()">
+      </div>
+      <div id="productsList" class="list">جاري تحميل العطور...</div>
+    </section>
+  </main>
+
+  <script src="config.js?v=10"></script>
   <script>
-    const FALLBACK_URL = 'https://nkrhkbnmlkislzfhnudk.supabase.co';
-    const FALLBACK_KEY = 'sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft';
+    var FALLBACK_URL = 'https://nkrhkbnmlkislzfhnudk.supabase.co';
+    var FALLBACK_KEY = 'sb_publishable_oVilCIfDPnbRJvrG269fpg_Y2ARHJft';
 
-    const PLACEHOLDER_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="200" viewBox="0 0 160 200">
-        <rect width="160" height="200" fill="#eee5d3"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#977d3f" font-family="serif" font-size="18">VÉRAN</text>
-      </svg>`
-    );
+    var cfg = window.CONFIG || window.APP_CONFIG || {};
+    var SUPABASE_URL = String(cfg.SUPABASE_URL || window.SUPABASE_URL || FALLBACK_URL).replace(/\/+$/, '');
+    var SUPABASE_KEY = String(cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || FALLBACK_KEY);
+    var ADMIN_PASS = cfg.ADMIN_PASSWORD || window.ADMIN_PASSWORD || '';
 
-    const cfg = window.CONFIG || window.APP_CONFIG || {};
-    const SUPABASE_URL = String(cfg.SUPABASE_URL || window.SUPABASE_URL || FALLBACK_URL).replace(/\/+$/, '');
-    const SUPABASE_KEY = String(cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_KEY || window.SUPABASE_ANON_KEY || window.SUPABASE_KEY || FALLBACK_KEY);
-
-    let sb = null;
-    try {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    if (ADMIN_PASS && sessionStorage.getItem('veran_admin_ok') !== '1') {
+      document.getElementById('authGate').classList.add('open');
+    }
+    function checkGatePassword() {
+      var val = document.getElementById('gatePassword').value;
+      if (val === String(ADMIN_PASS)) {
+        sessionStorage.setItem('veran_admin_ok', '1');
+        document.getElementById('authGate').classList.remove('open');
+      } else {
+        alert('كلمة المرور غير صحيحة');
       }
-    } catch (e) {
-      sb = null;
     }
 
-    let items = [];
-    let isImageBusy = false;
+    var products = [];
+
+    function apiHeaders(extra) {
+      var h = { 'apikey': SUPABASE_KEY, 'Accept': 'application/json' };
+      if (SUPABASE_KEY.indexOf('eyJ') === 0) h['Authorization'] = 'Bearer ' + SUPABASE_KEY;
+      if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+      return h;
+    }
+
+    function showStatus(msg, isErr) {
+      var el = document.getElementById('statusMsg');
+      el.textContent = msg;
+      el.className = 'status-msg ' + (isErr ? 'err' : 'ok');
+    }
 
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function safeImgSrc(url) {
-      const s = String(url || '').trim();
-      if (!s) return PLACEHOLDER_IMG;
-      if (/^(https?:\/\/|data:image\/)/i.test(s)) return s;
-      if (/^[\w\-./]+\.(jpg|jpeg|png|webp|gif)$/i.test(s)) return s;
-      return PLACEHOLDER_IMG;
-    }
-
-    function normalizeCatLabel(c) {
-      const s = String(c || '').toLowerCase();
-      if (s.includes('رجالي') || s === 'men' || s === 'male') return 'رجالي';
-      if (s.includes('حريمي') || s.includes('نسائي') || s === 'women' || s === 'female') return 'حريمي';
-      return 'يونيسكس';
-    }
-
-    function toPositiveNum(val) {
-      const n = Number(val);
-      return Number.isFinite(n) && n > 0 ? n : null;
-    }
-
-    function setConn(text, state) {
-      const pill = document.getElementById('connStatus');
-      pill.textContent = text;
-      pill.className = 'status-pill' + (state ? ' ' + state : '');
-    }
-
-    function showMsg(text, isErr) {
-      const box = document.getElementById('msgBox');
-      box.textContent = text;
-      box.className = 'msg ' + (isErr ? 'err' : 'ok');
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function hideMsg() {
-      document.getElementById('msgBox').className = 'msg';
-    }
-
-    function setImageBusy(busy) {
-      isImageBusy = busy;
-      const saveBtn = document.getElementById('saveBtn');
-      saveBtn.disabled = busy;
-      saveBtn.textContent = busy ? 'جاري تجهيز الصورة...' : (document.getElementById('editId').value ? 'حفظ التعديلات' : 'حفظ العطر');
-    }
-
-    function explainError(err) {
-      const raw = String((err && (err.message || err.details || err.hint)) || err || 'خطأ غير معروف');
-      const low = raw.toLowerCase();
-      let hint = '';
-
-      if (low.includes('row-level security') || low.includes('permission denied') || low.includes('policy')) {
-        hint = 'السبب: صلاحيات الإضافة/التعديل (RLS) مقفولة في Supabase على جدول products.';
-      } else if (low.includes('invalid api key') || low.includes('jwt') || low.includes('unauthorized') || low.includes('401')) {
-        hint = 'السبب: مفتاح Supabase في config.js غير مقبول (جرّب مفتاح anon القديم الذي يبدأ بـ eyJ من Legacy API Keys).';
-      } else if (low.includes('too long') || low.includes('character varying')) {
-        hint = 'السبب: عمود image_url في Supabase مضبوط على طول محدود (varchar) بدل text — غيّر نوعه إلى text لتخزين الصور المرفوعة.';
-      } else if (low.includes('failed to fetch') || low.includes('networkerror') || low.includes('load failed')) {
-        hint = 'السبب: تعذّر الوصول لسيرفر Supabase (تحقق من الإنترنت أو أن المشروع غير متوقف/Paused).';
-      }
-      return hint ? `${hint}\n(${raw})` : `حدث خطأ: ${raw}`;
-    }
-
-    async function restCall(path, opts = {}) {
-      const headers = {
-        'apikey': SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        ...(opts.headers || {})
-      };
-      if (SUPABASE_KEY.startsWith('eyJ')) headers['Authorization'] = 'Bearer ' + SUPABASE_KEY;
-      const resp = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-        method: opts.method || 'GET',
-        headers,
-        body: opts.body ? JSON.stringify(opts.body) : undefined
-      });
-      const text = await resp.text();
-      let json = null;
-      try { json = text ? JSON.parse(text) : null; } catch {}
-      if (!resp.ok) {
-        return { data: null, error: { message: (json && (json.message || json.error || json.details)) || `HTTP ${resp.status}` } };
-      }
-      return { data: json, error: null };
-    }
-
-    async function dbSelectAll() {
-      if (sb) {
-        let res = await sb.from('products').select('*').order('id', { ascending: false });
-        if (res.error && /id|order|column/i.test(String(res.error.message || ''))) {
-          res = await sb.from('products').select('*');
-        }
-        return res;
-      }
-      let res = await restCall('products?select=*&order=id.desc');
-      if (res.error && /id|order|column/i.test(String(res.error.message || ''))) {
-        res = await restCall('products?select=*');
-      }
-      return res;
-    }
-
-    async function dbInsert(payload) {
-      return sb
-        ? sb.from('products').insert([payload])
-        : restCall('products', { method: 'POST', body: payload });
-    }
-
-    async function dbUpdate(id, payload) {
-      return sb
-        ? sb.from('products').update(payload).eq('id', id)
-        : restCall(`products?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: payload });
-    }
-
-    async function dbDelete(id) {
-      return sb
-        ? sb.from('products').delete().eq('id', id)
-        : restCall(`products?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
-    }
-
-    document.getElementById('noteChips').addEventListener('click', (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      const n = chip.dataset.note;
-      const inp = document.getElementById('pNotes');
-      const cur = inp.value.split(/[,،]/).map(s => s.trim()).filter(Boolean);
-      if (!cur.includes(n)) cur.push(n);
-      inp.value = cur.join(', ');
-    });
-
-    document.getElementById('pImgFile').addEventListener('change', (event) => {
-      const file = event.target.files && event.target.files[0];
+    /* Image Compression to Fast Base64 JPEG */
+    function handleImageUpload(input) {
+      var file = input.files && input.files[0];
       if (!file) return;
-      const status = document.getElementById('uploadStatus');
-
-      if (file.type && !file.type.startsWith('image/')) {
-        status.textContent = '✗ من فضلك اختر ملف صورة (JPG / PNG / WebP).';
-        status.style.color = '#b42318';
-        return;
-      }
-
-      setImageBusy(true);
-      status.textContent = 'جاري تجهيز وضغط الصورة...';
-      status.style.color = '#6c665a';
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          try {
-            const maxSide = 640;
-            let w = img.width || 640;
-            let h = img.height || 640;
-            if (w > maxSide || h > maxSide) {
-              const scale = maxSide / Math.max(w, h);
-              w = Math.round(w * scale);
-              h = Math.round(h * scale);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-
-            let dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-            if (dataUrl.length > 180000) {
-              const scale2 = Math.min(1, 480 / Math.max(w, h));
-              canvas.width = Math.round(w * scale2);
-              canvas.height = Math.round(h * scale2);
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, canvas.width, canvas.height);
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              dataUrl = canvas.toDataURL('image/jpeg', 0.60);
-            }
-
-            document.getElementById('pImgData').value = dataUrl;
-            const preview = document.getElementById('imgPreview');
-            preview.src = dataUrl;
-            preview.style.display = 'block';
-            const kb = Math.round((dataUrl.length * 0.75) / 1024);
-            status.textContent = `✓ تم تجهيز الصورة بنجاح (${kb} KB) — اضغط حفظ العطر`;
-            status.style.color = '#17693a';
-          } catch (err) {
-            status.textContent = '✗ تعذّر ضغط الصورة، جرّب صورة أصغر حجماً.';
-            status.style.color = '#b42318';
-          } finally {
-            setImageBusy(false);
-          }
-        };
-        img.onerror = function() {
-          status.textContent = '✗ صيغة الصورة غير مدعومة على هذا المتصفح (جرّب JPG أو PNG).';
-          status.style.color = '#b42318';
-          setImageBusy(false);
+      document.getElementById('imgStatus').textContent = 'جاري معالجة الصورة...';
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var maxW = 900;
+          var scale = Math.min(1, maxW / img.width);
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          document.getElementById('pImgUrl').value = dataUrl;
+          document.getElementById('imgStatus').textContent = 'تم تجهيز الصورة بنجاح ✓';
+          updateImgPreview();
         };
         img.src = e.target.result;
       };
-      reader.onerror = function() {
-        status.textContent = '✗ تعذّرت قراءة الصورة من الجهاز.';
-        status.style.color = '#b42318';
-        setImageBusy(false);
-      };
       reader.readAsDataURL(file);
-    });
-
-    function clearImage() {
-      document.getElementById('pImgData').value = '';
-      document.getElementById('pImgFile').value = '';
-      const preview = document.getElementById('imgPreview');
-      preview.src = '';
-      preview.style.display = 'none';
-      const status = document.getElementById('uploadStatus');
-      status.textContent = 'لم يتم اختيار صورة بعد';
-      status.style.color = '#6c665a';
     }
 
-    async function load() {
-      setConn('جاري الاتصال...', '');
-      try {
-        const { data, error } = await dbSelectAll();
-        if (error) {
-          setConn('خطأ اتصال ✗', 'err');
-          showMsg(explainError(error), true);
-          document.getElementById('list').innerHTML = '<div style="color:#b42318;">تعذّر تحميل العطور.</div>';
-          return;
-        }
-        items = Array.isArray(data) ? data : [];
-        setConn('متصل بـ Supabase ✓', 'ok');
-        document.getElementById('sTotal').textContent = items.length;
-        document.getElementById('sBest').textContent = items.filter(x => x.is_bestseller).length;
-        document.getElementById('sMen').textContent = items.filter(x => normalizeCatLabel(x.category) === 'رجالي').length;
-        document.getElementById('sWomen').textContent = items.filter(x => normalizeCatLabel(x.category) === 'حريمي').length;
-        renderList();
-      } catch (err) {
-        setConn('خطأ اتصال ✗', 'err');
-        showMsg(explainError(err), true);
-        document.getElementById('list').innerHTML = '<div style="color:#b42318;">تعذّر تحميل العطور.</div>';
+    function updateImgPreview() {
+      var url = document.getElementById('pImgUrl').value.trim();
+      var prev = document.getElementById('imgPreview');
+      if (url) {
+        prev.src = url;
+        prev.style.display = 'block';
+      } else {
+        prev.style.display = 'none';
       }
+    }
+
+    /* Direct MP4 Video Upload to Supabase Storage Bucket ("videos") */
+    function handleVideoUpload(input) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var statusEl = document.getElementById('vidStatus');
+      if (file.size > 25 * 1024 * 1024) {
+        statusEl.textContent = 'حجم الفيديو أكبر من 25MB — يفضل ضغطه أو رفعه على GitHub.';
+        return;
+      }
+      statusEl.textContent = 'جاري رفع الفيديو إلى Supabase...';
+      var ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '');
+      var fileName = 'perfume_' + Date.now() + '.' + ext;
+      var uploadUrl = SUPABASE_URL + '/storage/v1/object/videos/' + fileName;
+
+      var headers = apiHeaders({ 'Content-Type': file.type || 'video/mp4', 'x-upsert': 'true' });
+      fetch(uploadUrl, { method: 'POST', headers: headers, body: file })
+        .then(function (resp) {
+          return resp.text().then(function (txt) {
+            if (!resp.ok) throw new Error(txt || ('HTTP ' + resp.status));
+            var publicUrl = SUPABASE_URL + '/storage/v1/object/public/videos/' + fileName;
+            document.getElementById('pVidUrl').value = publicUrl;
+            statusEl.textContent = 'تم رفع الفيديو وربطه تلقائياً ✓';
+            updateVidPreview();
+          });
+        })
+        .catch(function (err) {
+          statusEl.textContent = 'تأكد من إنشاء Public Bucket باسم videos في Supabase Storage، أو اكتب اسم ملف الفيديو المرفوع على GitHub (مثل nasim.mp4).';
+          console.error(err);
+        });
+    }
+
+    function updateVidPreview() {
+      var url = document.getElementById('pVidUrl').value.trim();
+      var prev = document.getElementById('vidPreview');
+      if (url) {
+        prev.src = url;
+        prev.style.display = 'block';
+      } else {
+        prev.removeAttribute('src');
+        prev.style.display = 'none';
+      }
+    }
+
+    /* Load Products */
+    function loadProducts() {
+      fetch(SUPABASE_URL + '/rest/v1/products?select=*&order=id.desc', {
+        method: 'GET',
+        headers: apiHeaders(),
+        cache: 'no-store'
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        products = Array.isArray(data) ? data : [];
+        renderList();
+      })
+      .catch(function (err) {
+        document.getElementById('productsList').innerHTML = '<div class="hint">تعذّر تحميل المنتجات: ' + escapeHtml(err.message) + '</div>';
+      });
     }
 
     function renderList() {
-      const q = document.getElementById('adminSearch').value.trim().toLowerCase();
-      const filtered = items.filter(p => !q || `${p.name || ''} ${p.notes || ''} ${p.category || ''}`.toLowerCase().includes(q));
-      const box = document.getElementById('list');
+      var q = document.getElementById('adminSearch').value.trim().toLowerCase();
+      var filtered = products.filter(function (p) {
+        return !q || (String(p.name || '') + ' ' + String(p.notes || '')).toLowerCase().indexOf(q) !== -1;
+      });
+      document.getElementById('prodCount').textContent = filtered.length;
+      var box = document.getElementById('productsList');
       if (!filtered.length) {
-        box.innerHTML = '<div style="color:#6c665a;">لا توجد عطور مطابقة حالياً.</div>';
+        box.innerHTML = '<div class="hint" style="text-align:center; padding:30px;">لا توجد عطور بعد.</div>';
         return;
       }
-      box.innerHTML = filtered.map(p => {
-        const prices = [
-          p.price_30 ? `30ml: ${p.price_30}` : '',
-          p.price_50 ? `50ml: ${p.price_50}` : '',
-          p.price_100 ? `100ml: ${p.price_100}` : ''
-        ].filter(Boolean).join(' | ');
-        return `
-          <div class="item">
-            <img src="${escapeHtml(safeImgSrc(p.image_url))}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src=PLACEHOLDER_IMG">
-            <div class="item-body">
-              <h3>${escapeHtml(p.name)} ${p.is_bestseller ? '⭐' : ''}</h3>
-              <div class="item-meta">${escapeHtml(normalizeCatLabel(p.category))}${p.notes ? ' • ' + escapeHtml(p.notes) : ''}</div>
-              <div class="item-meta">${escapeHtml(prices || 'بدون أسعار محددة')}</div>
-              <div class="actions">
-                <button type="button" class="btn btn-light" data-action="edit" data-id="${escapeHtml(p.id)}">تعديل</button>
-                <button type="button" class="btn btn-light" data-action="best" data-id="${escapeHtml(p.id)}" data-val="${!p.is_bestseller}">${p.is_bestseller ? 'إزالة التمييز' : 'الأكثر طلباً'}</button>
-                <button type="button" class="btn btn-danger" data-action="del" data-id="${escapeHtml(p.id)}">حذف</button>
-              </div>
-            </div>
-          </div>
-        `;
+
+      box.innerHTML = filtered.map(function (p) {
+        var prices = [];
+        if (Number(p.price_30) > 0) prices.push('30ml: ' + p.price_30);
+        if (Number(p.price_50) > 0) prices.push('50ml: ' + p.price_50);
+        if (Number(p.price_100) > 0) prices.push('100ml: ' + p.price_100);
+        return (
+          '<div class="prod-item">' +
+            '<img class="prod-thumb" src="' + escapeHtml(p.image_url || '') + '" alt="">' +
+            '<div class="prod-info">' +
+              '<div class="prod-title-row">' +
+                '<h3>' + escapeHtml(p.name) + '</h3>' +
+                '<span class="tag">' + escapeHtml(p.category || 'يونيسكس') + '</span>' +
+                (p.is_bestseller ? '<span class="tag">الأكثر طلباً</span>' : '') +
+                (p.video_url ? '<span class="tag video-tag">فيديو 3D ✓</span>' : '') +
+              '</div>' +
+              '<div class="prod-prices">' + (prices.join(' ج.م • ') ? prices.join(' ج.م • ') + ' ج.م' : 'بدون سعر') + '</div>' +
+              '<div class="prod-notes">' + escapeHtml(p.notes || '') + '</div>' +
+            '</div>' +
+            '<div class="item-actions">' +
+              '<button type="button" class="sm-btn" onclick="startEdit(\'' + escapeHtml(p.id) + '\')">تعديل</button>' +
+              '<button type="button" class="sm-btn del" onclick="deleteProduct(\'' + escapeHtml(p.id) + '\')">حذف</button>' +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
     }
 
-    document.getElementById('list').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-action]');
-      if (!btn) return;
-      const { action, id, val } = btn.dataset;
-      if (action === 'edit') editItem(id);
-      else if (action === 'best') toggleBest(id, val === 'true');
-      else if (action === 'del') delItem(id);
-    });
-
-    async function saveProduct() {
-      if (isImageBusy) return;
-      const btn = document.getElementById('saveBtn');
-      const id = document.getElementById('editId').value;
-      const name = document.getElementById('pName').value.trim();
-
-      if (!name) {
-        showMsg('من فضلك اكتب اسم العطر أولاً.', true);
-        return;
-      }
-
-      const payload = {
-        name,
-        category: document.getElementById('pCat').value,
-        image_url: document.getElementById('pImgData').value.trim() || null,
-        price_30: document.getElementById('en30').checked ? toPositiveNum(document.getElementById('pr30').value) : null,
-        price_50: document.getElementById('en50').checked ? toPositiveNum(document.getElementById('pr50').value) : null,
-        price_100: document.getElementById('en100').checked ? toPositiveNum(document.getElementById('pr100').value) : null,
-        notes: document.getElementById('pNotes').value.trim(),
-        description: document.getElementById('pDesc').value.trim(),
-        is_bestseller: document.getElementById('pBest').checked
-      };
-
-      btn.disabled = true;
-      btn.textContent = 'جاري الحفظ...';
-
-      const skippedCols = [];
-      let res = null;
-      try {
-        for (let attempt = 0; attempt < 6; attempt++) {
-          res = id ? await dbUpdate(id, payload) : await dbInsert(payload);
-          if (!res.error) break;
-          const msg = String(res.error.message || '');
-          const m1 = msg.match(/Could not find the '([^']+)' column/i);
-          const m2 = msg.match(/column "([^"]+)"(?: of relation "[^"]+")? does not exist/i);
-          const missingCol = (m1 && m1[1]) || (m2 && m2[1]);
-          if (missingCol && missingCol !== 'name' && missingCol in payload) {
-            delete payload[missingCol];
-            skippedCols.push(missingCol);
-            continue;
-          }
-          break;
-        }
-      } catch (err) {
-        res = { error: err };
-      }
-
-      btn.disabled = false;
-      btn.textContent = id ? 'حفظ التعديلات' : 'حفظ العطر';
-
-      if (!res || res.error) {
-        showMsg(explainError(res && res.error), true);
-        return;
-      }
-
-      const baseMsg = id ? 'تم تحديث العطر بنجاح ✓' : 'تم حفظ العطر بنجاح ✓';
-      if (skippedCols.length) {
-        showMsg(`${baseMsg}\nملاحظة: الأعمدة التالية غير موجودة في جدول products فتم تخطيها: ${skippedCols.join(', ')}`, false);
-      } else {
-        showMsg(baseMsg, false);
-      }
-      resetForm(false);
-      load();
-    }
-
-    function editItem(id) {
-      const p = items.find(x => String(x.id) === String(id));
+    function startEdit(id) {
+      var p = products.find(function (x) { return String(x.id) === String(id); });
       if (!p) return;
-      hideMsg();
       document.getElementById('editId').value = p.id;
-      document.getElementById('formTitle').textContent = 'تعديل عطر: ' + (p.name || '');
-      document.getElementById('saveBtn').textContent = 'حفظ التعديلات';
       document.getElementById('pName').value = p.name || '';
-      document.getElementById('pCat').value = normalizeCatLabel(p.category);
+      document.getElementById('pCat').value = p.category || 'رجالي';
+      document.getElementById('p30').value = p.price_30 || '';
+      document.getElementById('p50').value = p.price_50 || '';
+      document.getElementById('p100').value = p.price_100 || '';
       document.getElementById('pNotes').value = p.notes || '';
       document.getElementById('pDesc').value = p.description || '';
-
-      if (p.image_url) {
-        document.getElementById('pImgData').value = p.image_url;
-        const preview = document.getElementById('imgPreview');
-        preview.src = safeImgSrc(p.image_url);
-        preview.style.display = 'block';
-        const status = document.getElementById('uploadStatus');
-        status.textContent = 'صورة حالية محفوظة (يمكنك اختيار غيرها لاستبدالها)';
-        status.style.color = '#6c665a';
-      } else {
-        clearImage();
-      }
-
-      document.getElementById('en30').checked = Boolean(p.price_30);
-      document.getElementById('pr30').value = p.price_30 || '';
-      document.getElementById('en50').checked = Boolean(p.price_50);
-      document.getElementById('pr50').value = p.price_50 || '';
-      document.getElementById('en100').checked = Boolean(p.price_100);
-      document.getElementById('pr100').value = p.price_100 || '';
-      document.getElementById('pBest').checked = Boolean(p.is_bestseller);
+      document.getElementById('pImgUrl').value = p.image_url || '';
+      document.getElementById('pVidUrl').value = p.video_url || '';
+      document.getElementById('pBest').checked = !!p.is_bestseller;
+      document.getElementById('formTitle').textContent = 'تعديل العطر';
+      document.getElementById('editBadge').textContent = p.name || '';
+      document.getElementById('saveBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      updateImgPreview();
+      updateVidPreview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function toggleBest(id, val) {
-      try {
-        const { error } = await dbUpdate(id, { is_bestseller: val });
-        if (error) {
-          showMsg(explainError(error), true);
-          return;
-        }
-        load();
-      } catch (err) {
-        showMsg(explainError(err), true);
-      }
-    }
-
-    async function delItem(id) {
-      if (!confirm('متأكد من حذف هذا العطر؟')) return;
-      try {
-        const { error } = await dbDelete(id);
-        if (error) {
-          showMsg(explainError(error), true);
-          return;
-        }
-        showMsg('تم حذف العطر بنجاح.', false);
-        load();
-      } catch (err) {
-        showMsg(explainError(err), true);
-      }
-    }
-
-    function resetForm(clearBanner = true) {
-      if (clearBanner) hideMsg();
+    function resetForm() {
+      document.getElementById('productForm').reset();
       document.getElementById('editId').value = '';
       document.getElementById('formTitle').textContent = 'إضافة عطر جديد';
+      document.getElementById('editBadge').textContent = '';
       document.getElementById('saveBtn').textContent = 'حفظ العطر';
-      ['pName', 'pNotes', 'pDesc', 'pr30', 'pr50', 'pr100'].forEach(i => document.getElementById(i).value = '');
-      clearImage();
-      ['en30', 'en50', 'en100'].forEach(i => document.getElementById(i).checked = true);
-      document.getElementById('pBest').checked = false;
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('imgStatus').textContent = 'يتم ضغط الصورة تلقائياً لتعمل بسرعة';
+      document.getElementById('vidStatus').textContent = 'أو اكتب اسم الملف المرفوع على GitHub';
+      updateImgPreview();
+      updateVidPreview();
     }
 
-    load();
+    function saveProduct(e) {
+      e.preventDefault();
+      var saveBtn = document.getElementById('saveBtn');
+      var editId = document.getElementById('editId').value.trim();
+
+      var payload = {
+        name: document.getElementById('pName').value.trim(),
+        category: document.getElementById('pCat').value,
+        price_30: Number(document.getElementById('p30').value) || 0,
+        price_50: Number(document.getElementById('p50').value) || 0,
+        price_100: Number(document.getElementById('p100').value) || 0,
+        notes: document.getElementById('pNotes').value.trim(),
+        description: document.getElementById('pDesc').value.trim(),
+        image_url: document.getElementById('pImgUrl').value.trim(),
+        video_url: document.getElementById('pVidUrl').value.trim() || null,
+        is_bestseller: document.getElementById('pBest').checked
+      };
+
+      if (!payload.name) { showStatus('اكتب اسم العطر أولاً.', true); return; }
+
+      saveBtn.disabled = true;
+      var url = editId
+        ? SUPABASE_URL + '/rest/v1/products?id=eq.' + encodeURIComponent(editId)
+        : SUPABASE_URL + '/rest/v1/products';
+      var method = editId ? 'PATCH' : 'POST';
+
+      fetch(url, {
+        method: method,
+        headers: apiHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
+        body: JSON.stringify(payload)
+      })
+      .then(function (resp) {
+        return resp.text().then(function (txt) {
+          if (!resp.ok) {
+            if (/video_url/i.test(txt)) {
+              throw new Error('عمود video_url غير موجود بعد في Supabase — نفّذ أمر SQL الخاص بإضافته أولاً.');
+            }
+            throw new Error(txt || ('HTTP ' + resp.status));
+          }
+          showStatus(editId ? 'تم تحديث بيانات العطر بنجاح ✓' : 'تمت إضافة العطر للمتجر بنجاح ✓', false);
+          resetForm();
+          loadProducts();
+        });
+      })
+      .catch(function (err) {
+        showStatus('خطأ أثناء الحفظ: ' + err.message, true);
+      })
+      .finally(function () {
+        saveBtn.disabled = false;
+      });
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('متأكد إنك عايز تحذف العطر ده؟')) return;
+      fetch(SUPABASE_URL + '/rest/v1/products?id=eq.' + encodeURIComponent(id), {
+        method: 'DELETE',
+        headers: apiHeaders()
+      })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        showStatus('تم حذف العطر بنجاح.', false);
+        loadProducts();
+      })
+      .catch(function (err) {
+        showStatus('تعذّر الحذف: ' + err.message, true);
+      });
+    }
+
+    loadProducts();
   </script>
 </body>
 </html>
